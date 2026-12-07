@@ -1,5 +1,6 @@
 import React from "react";
-import { ChevronRightIcon } from "lucide-react";
+
+import { Icon } from "@/components/react/icon";
 import {
 	Collapsible,
 	CollapsibleContent,
@@ -12,7 +13,7 @@ import {
 	SidebarMenu,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { Icon } from "@/components/react/icon";
+import { ChevronRightIcon } from "lucide-react";
 
 const labelClassName =
 	"h-auto rounded-none p-0 pl-3 text-xs font-bold uppercase";
@@ -55,7 +56,7 @@ export function NavGroup({
 			<SidebarGroup className="gap-1 p-0 px-3">
 				<SidebarGroupLabel
 					render={<CollapsibleTrigger />}
-					className={`${labelClassName} group/trigger hover:text-sidebar-foreground flex w-full cursor-pointer items-center justify-start gap-1.5 pr-3`}
+					className={`${labelClassName} group/trigger flex w-full cursor-pointer items-center justify-start gap-1.5 pr-3 hover:text-sidebar-foreground`}
 				>
 					{label}
 					<Icon

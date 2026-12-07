@@ -1,5 +1,5 @@
-import type { Feed } from "@/lib/news/feeds/types";
 import { getFeedMetrics } from "@/lib/news/feeds/metrics";
+import type { Feed } from "@/lib/news/feeds/types";
 
 const site = import.meta.env.SITE;
 

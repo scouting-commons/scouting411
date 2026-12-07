@@ -1,6 +1,7 @@
-import { ORPCError, os } from "@orpc/server";
 import { openapi } from "@orpc/openapi";
+import { ORPCError, os } from "@orpc/server";
 import { z } from "zod";
+
 import { getRank, listRanks } from "@/lib/advancement/ranks/query";
 import {
 	rankDetailSchema,

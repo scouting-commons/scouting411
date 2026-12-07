@@ -1,3 +1,10 @@
+import { useEffect, useState, type ReactNode } from "react";
+
+import { rpc } from "@/rpc/client";
+import { cn } from "@/util/cn";
+
+import { Icon } from "@/components/react/icon";
+import { SearchForm } from "@/components/react/searchForm";
 import {
 	ArrowUpRightIcon,
 	BlocksIcon,
@@ -8,11 +15,6 @@ import {
 	ArrowRightIcon,
 	type LucideIcon,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
-import { SearchForm } from "@/components/react/searchForm";
-import { cn } from "@/util/cn";
-import { rpc } from "@/rpc/client";
-import { Icon } from "@/components/react/icon";
 
 const quickLinks = [
 	{ href: "https://my.scouting.org", label: "my.Scouting" },
@@ -28,10 +30,10 @@ export function Page() {
 	return (
 		<div className="flex w-full flex-col items-center gap-20 p-8 pt-24 pb-20">
 			<div className="flex w-full flex-col items-center py-8">
-				<h1 className="text-primary font-display mb-3.5 text-center text-3xl font-extrabold min-[380px]:text-4xl">
+				<h1 className="mb-3.5 text-center font-display text-3xl font-extrabold text-primary min-[380px]:text-4xl">
 					Scouting411
 				</h1>
-				<h2 className="text-muted-foreground mb-6 text-center font-serif text-lg">
+				<h2 className="mb-6 text-center font-serif text-lg text-muted-foreground">
 					The unofficial front page of Scouting America
 				</h2>
 
@@ -44,7 +46,7 @@ export function Page() {
 								href={link.href}
 								rel="noopener noreferrer"
 								target="_blank"
-								className="hover:border-primary hover:text-primary bg-card flex items-center gap-2 rounded-full border px-3 py-1 text-sm"
+								className="flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-sm hover:border-primary hover:text-primary"
 							>
 								{link.indicator}
 								{link.label}
@@ -56,7 +58,7 @@ export function Page() {
 			</div>
 
 			<div className="flex w-full max-w-5xl flex-col gap-4">
-				<p className="text-muted-foreground mx-auto mb-4 max-w-2xl text-center font-serif">
+				<p className="mx-auto mb-4 max-w-2xl text-center font-serif text-muted-foreground">
 					Official Scouting America news and resources are scattered across
 					dozens of blogs, podcasts, newsrooms, websites, and PDF libraries.
 					Scouting411 gathers it all into one place and serves it up in every
@@ -71,7 +73,7 @@ export function Page() {
 						</p>
 						<a
 							href="/newspaper"
-							className="text-primary mt-auto w-fit font-medium hover:underline"
+							className="mt-auto w-fit font-medium text-primary hover:underline"
 						>
 							Read this week <Icon icon={ArrowRightIcon} />
 						</a>
@@ -84,7 +86,7 @@ export function Page() {
 						</p>
 						<a
 							href="/news/browse"
-							className="text-primary mt-auto w-fit font-medium hover:underline"
+							className="mt-auto w-fit font-medium text-primary hover:underline"
 						>
 							Browse news <Icon icon={ArrowRightIcon} />
 						</a>
@@ -97,7 +99,7 @@ export function Page() {
 						</p>
 						<a
 							href="/resources"
-							className="text-primary mt-auto w-fit font-medium hover:underline"
+							className="mt-auto w-fit font-medium text-primary hover:underline"
 						>
 							Browse resources <Icon icon={ArrowRightIcon} />
 						</a>
@@ -124,7 +126,7 @@ export function Page() {
 						</p>
 						<a
 							href="/integrations"
-							className="text-primary mt-auto w-fit font-medium hover:underline"
+							className="mt-auto w-fit font-medium text-primary hover:underline"
 						>
 							All integrations <Icon icon={ArrowRightIcon} />
 						</a>
@@ -132,7 +134,7 @@ export function Page() {
 				</div>
 			</div>
 
-			<footer className="text-muted-foreground flex max-w-2xl flex-col gap-2 border-t pt-8 text-center text-sm">
+			<footer className="flex max-w-2xl flex-col gap-2 border-t pt-8 text-center text-sm text-muted-foreground">
 				<p>
 					Scouting411 is part of the{" "}
 					<a
@@ -208,12 +210,12 @@ function Card({
 	children: ReactNode;
 }) {
 	return (
-		<div className="border-border/60 flex flex-col gap-3 rounded-xl border p-5">
+		<div className="flex flex-col gap-3 rounded-xl border border-border/60 p-5">
 			<h3 className="flex items-center gap-2 font-serif text-base font-bold">
 				<Icon icon={icon} className="text-muted-foreground" />
 				{title}
 			</h3>
-			<div className="text-muted-foreground flex flex-1 flex-col gap-2 text-sm">
+			<div className="flex flex-1 flex-col gap-2 text-sm text-muted-foreground">
 				{children}
 			</div>
 		</div>
@@ -230,7 +232,7 @@ function Code({
 	return (
 		<code
 			className={cn(
-				"bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-xs",
+				"rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground",
 				className,
 			)}
 		>

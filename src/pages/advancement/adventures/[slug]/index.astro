@@ -1,11 +1,13 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import Requirements from "@/components/advancement/Requirements.astro";
+import { safe } from "@orpc/client";
+
 import { rankPath } from "@/lib/advancement/ranks/types";
 import { rpc } from "@/rpc/client";
-import { safe } from "@orpc/client";
-import { ArrowLeftIcon } from "lucide-react";
+
+import Requirements from "@/components/advancement/Requirements.astro";
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { ArrowLeftIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -31,7 +33,7 @@ const versionEffective = adventure.versionEffective
 	<div class="mx-auto flex w-full max-w-4xl flex-col gap-8 p-8">
 		<a
 			href={`/advancement/adventures#${adventure.rank.slug}`}
-			class="text-primary flex items-center gap-2 self-start text-sm font-medium hover:underline"
+			class="flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
 		>
 			<Icon icon={ArrowLeftIcon} />
 			All adventures
@@ -50,7 +52,7 @@ const versionEffective = adventure.versionEffective
 				<h1 class="font-serif text-3xl font-bold wrap-anywhere hyphens-auto">
 					{adventure.name}
 				</h1>
-				<div class="text-muted-foreground text-sm">
+				<div class="text-sm text-muted-foreground">
 					{adventure.required ? "Required" : "Elective"} adventure for{" "}
 					<a
 						href={rankPath(adventure.rank.slug)}
@@ -59,7 +61,7 @@ const versionEffective = adventure.versionEffective
 						{adventure.rank.name}
 					</a>
 				</div>
-				<div class="text-muted-foreground text-sm">
+				<div class="text-sm text-muted-foreground">
 					{versionEffective
 						? `${adventure.version} requirements, effective ${versionEffective}`
 						: `${adventure.version} requirements`}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { requirementSchema } from "@/lib/advancement/requirements";
 
 export type Rank = z.infer<typeof rankSchema>;

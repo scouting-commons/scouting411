@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+
 import { rpc } from "@/rpc/client";
 
 export const prerender = false;

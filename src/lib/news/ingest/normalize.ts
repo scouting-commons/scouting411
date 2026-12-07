@@ -1,7 +1,8 @@
-import type { PostData } from "@/lib/news/ingest/types";
 import * as he from "he";
 import sanitizeHtml from "sanitize-html";
 import { z } from "zod";
+
+import type { PostData } from "@/lib/news/ingest/types";
 
 /** post-processor for feed adapters to validate and normalize their output */
 export function normalizePostData(postData: PostData[]) {

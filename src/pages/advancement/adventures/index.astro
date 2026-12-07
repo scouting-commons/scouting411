@@ -1,8 +1,9 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
 import { adventurePath } from "@/lib/advancement/adventures/types";
 import { rankPath } from "@/lib/advancement/ranks/types";
 import { rpc } from "@/rpc/client";
+
+import Layout from "@/components/layout/Layout.astro";
 
 export const prerender = false;
 
@@ -29,7 +30,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 
 <Layout title="Adventures">
 	<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-8">
-		<p class="border-primary/30 bg-primary/5 rounded-lg border p-4 px-5 text-sm">
+		<p class="rounded-lg border border-primary/30 bg-primary/5 p-4 px-5 text-sm">
 			These requirements are pulled daily from Scouting America's national
 			advancement data, but the official source can always be browsed directly
 			at{" "}
@@ -37,7 +38,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 				href="https://www.scouting.org/programs/cub-scouts/adventures/"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				scouting.org
 			</a>
@@ -46,7 +47,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 				href="https://github.com/scouting-commons/scouting411/issues/new/choose"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				report an issue
 			</a>
@@ -54,7 +55,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 		</p>
 
 		{adventures.length === 0 && (
-			<div class="text-muted-foreground rounded-lg border p-6 text-sm">
+			<div class="rounded-lg border p-6 text-sm text-muted-foreground">
 				No adventures have been indexed yet.
 			</div>
 		)}
@@ -64,7 +65,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 				{ranks.map((rank) => (
 					<a
 						href={`#${rank.slug}`}
-						class="hover:border-primary hover:text-primary rounded-full border px-3 py-1 font-medium transition-colors"
+						class="rounded-full border px-3 py-1 font-medium transition-colors hover:border-primary hover:text-primary"
 					>
 						{rank.name}
 					</a>
@@ -81,14 +82,14 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 				</h2>
 				{rank.groups.map((group) => (
 					<div class="flex flex-col gap-3">
-						<h3 class="text-muted-foreground text-sm font-medium">
+						<h3 class="text-sm font-medium text-muted-foreground">
 							{group.heading}
 						</h3>
 						<div class="grid auto-rows-fr grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
 							{group.adventures.map((adventure) => (
 								<a
 									href={adventurePath(adventure.slug)}
-									class="hover:border-primary group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors"
+									class="group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors hover:border-primary"
 								>
 									<img
 										src={adventure.images.small}
@@ -98,7 +99,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 										loading="lazy"
 										class="size-20 object-contain"
 									/>
-									<span class="group-hover:text-primary font-serif text-sm font-bold">
+									<span class="font-serif text-sm font-bold group-hover:text-primary">
 										{adventure.name}
 									</span>
 								</a>

@@ -1,7 +1,8 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
 import { rankPath } from "@/lib/advancement/ranks/types";
 import { rpc } from "@/rpc/client";
+
+import Layout from "@/components/layout/Layout.astro";
 
 export const prerender = false;
 
@@ -13,7 +14,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 
 <Layout title="Ranks">
 	<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-8">
-		<p class="border-primary/30 bg-primary/5 rounded-lg border p-4 px-5 text-sm">
+		<p class="rounded-lg border border-primary/30 bg-primary/5 p-4 px-5 text-sm">
 			These requirements are pulled daily from Scouting America's national
 			advancement data, but the official source can always be browsed directly
 			in{" "}
@@ -21,7 +22,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 				href="https://advancements.scouting.org/"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				Scoutbook Plus
 			</a>
@@ -30,7 +31,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 				href="https://github.com/scouting-commons/scouting411/issues/new/choose"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				report an issue
 			</a>
@@ -38,7 +39,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 		</p>
 
 		{ranks.length === 0 && (
-			<div class="text-muted-foreground rounded-lg border p-6 text-sm">
+			<div class="rounded-lg border p-6 text-sm text-muted-foreground">
 				No ranks have been indexed yet.
 			</div>
 		)}
@@ -50,7 +51,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 					{programRanks.map((rank) => (
 						<a
 							href={rankPath(rank.slug)}
-							class="hover:border-primary group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors"
+							class="group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors hover:border-primary"
 						>
 							<img
 								src={rank.images.medium}
@@ -60,7 +61,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 								loading="lazy"
 								class="size-20 object-contain"
 							/>
-							<span class="group-hover:text-primary font-serif text-sm font-bold">
+							<span class="font-serif text-sm font-bold group-hover:text-primary">
 								{rank.name}
 							</span>
 						</a>

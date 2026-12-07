@@ -4,7 +4,7 @@ Scouting411 (scouting411.org) is an Astro + React site that aggregates official 
 
 ## Working here
 
-- `pnpm check` is the gate (astro check, prettier write, eslint, knip). A change is done when it passes.
+- `pnpm check` is the gate (astro check, oxfmt write, eslint, knip). A change is done when it passes.
 - Knip runs with `--treat-config-hints-as-errors`, so an unused export, file, or dependency fails the check. Remove whatever a refactor orphans in the same change.
 - After touching `src/lib/resources/config.ts`, run `pnpm validateResourceLinks`. CI skips it.
 - There are no unit tests. Verify against `pnpm dev`, or drive the API from the Scalar docs at `/api`.

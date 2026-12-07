@@ -1,10 +1,11 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import { PostComponent } from "@/components/react/post";
 import { tags } from "@/lib/tags/tag";
 import { rpc } from "@/rpc/client";
-import { ArrowRightIcon } from "lucide-react";
+
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { PostComponent } from "@/components/react/post";
+import { ArrowRightIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -50,7 +51,7 @@ const formatDate = (date: Date) =>
 			<h1 class="font-serif text-4xl font-bold wrap-anywhere hyphens-auto">
 				{tag.name} Hub
 			</h1>
-			<p class="text-muted-foreground max-w-2xl">{tag.description}</p>
+			<p class="max-w-2xl text-muted-foreground">{tag.description}</p>
 		</div>
 	</div>
 
@@ -61,7 +62,7 @@ const formatDate = (date: Date) =>
 				{pagination.totalItems > 0 && (
 					<a
 						href={tag.links.browsePosts}
-						class="text-primary flex items-center gap-2 text-sm font-medium whitespace-nowrap hover:underline"
+						class="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-primary hover:underline"
 					>
 						All {Intl.NumberFormat().format(pagination.totalItems)} in Browse
 						<Icon icon={ArrowRightIcon} />
@@ -99,7 +100,7 @@ const formatDate = (date: Date) =>
 								href={featuredPost.url}
 								rel="noopener noreferrer"
 								target="_blank"
-								class="text-primary font-serif text-2xl font-bold wrap-anywhere @xl:text-3xl hyphens-auto hover:underline"
+								class="font-serif text-2xl font-bold wrap-anywhere hyphens-auto text-primary hover:underline @xl:text-3xl"
 							>
 								{featuredPost.title}
 							</a>
@@ -110,7 +111,7 @@ const formatDate = (date: Date) =>
 					</div>
 				</div>
 			) : (
-				<div class="text-muted-foreground rounded-lg border p-6 text-sm">
+				<div class="rounded-lg border p-6 text-sm text-muted-foreground">
 					No posts have been indexed for this hub yet.
 				</div>
 			)}
@@ -121,13 +122,13 @@ const formatDate = (date: Date) =>
 		</div>
 
 		<aside class="lg:-mt-20">
-			<div class="bg-card flex flex-col gap-3 rounded-lg border p-5 shadow-sm lg:sticky lg:top-17">
+			<div class="flex flex-col gap-3 rounded-lg border bg-card p-5 shadow-sm lg:sticky lg:top-17">
 				<div class="flex items-center justify-between gap-4">
 					<h2 class="font-serif text-xl font-bold">Resources</h2>
 					{resources.length > 0 && (
 						<a
 							href={tag.links.browseResources}
-							class="text-primary flex items-center gap-2 text-sm font-medium whitespace-nowrap hover:underline"
+							class="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-primary hover:underline"
 						>
 							All {resources.length}
 							<Icon icon={ArrowRightIcon} />
@@ -142,18 +143,18 @@ const formatDate = (date: Date) =>
 									href={resource.url}
 									rel="noopener noreferrer"
 									target="_blank"
-									class="text-primary font-medium hover:underline"
+									class="font-medium text-primary hover:underline"
 								>
 									{resource.title}
 								</a>
-								<p class="text-muted-foreground line-clamp-2 text-sm">
+								<p class="line-clamp-2 text-sm text-muted-foreground">
 									{resource.description}
 								</p>
 							</li>
 						))}
 					</ul>
 				) : (
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						No resources are tagged for this hub yet.
 					</p>
 				)}

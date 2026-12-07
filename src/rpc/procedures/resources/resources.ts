@@ -1,11 +1,12 @@
-import { os } from "@orpc/server";
-import { queryResources } from "@/lib/resources/query";
 import { openapi } from "@orpc/openapi";
+import { os } from "@orpc/server";
+import { z } from "zod";
+
+import { queryResources } from "@/lib/resources/query";
 import {
 	queryResourcesInputSchema,
 	resourceSchema,
 } from "@/lib/resources/types";
-import { z } from "zod";
 
 export const queryResourcesProcedure = os
 	.meta(

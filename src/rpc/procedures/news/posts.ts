@@ -1,7 +1,8 @@
-import { os } from "@orpc/server";
-import { queryInputSchema } from "@/lib/news/query/types";
-import { queryPosts } from "@/lib/news/query/query";
 import { openapi } from "@orpc/openapi";
+import { os } from "@orpc/server";
+
+import { queryPosts } from "@/lib/news/query/query";
+import { queryInputSchema } from "@/lib/news/query/types";
 
 export const queryPostsProcedure = os
 	.meta(

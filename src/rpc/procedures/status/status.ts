@@ -1,5 +1,6 @@
-import { os } from "@orpc/server";
 import { openapi } from "@orpc/openapi";
+import { os } from "@orpc/server";
+
 import { getSystemStatus, systemStatusSchema } from "@/lib/status/status";
 
 export const getSystemStatusProcedure = os

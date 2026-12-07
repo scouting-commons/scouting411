@@ -1,6 +1,6 @@
 import { readPosts } from "@/lib/news/query/read";
-import type { PaginatedResults, QueryInput } from "@/lib/news/query/types";
 import { resolveQuery } from "@/lib/news/query/resolve";
+import type { PaginatedResults, QueryInput } from "@/lib/news/query/types";
 
 export async function queryPosts(input: QueryInput): Promise<PaginatedResults> {
 	const query = resolveQuery(input);

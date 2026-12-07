@@ -1,8 +1,12 @@
-import { ExternalLinkIcon, NewspaperIcon, SearchIcon } from "lucide-react";
-import { SearchForm } from "@/components/react/searchForm";
-import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
 import relativeDate from "tiny-relative-date";
+
+import type { Post } from "@/lib/news/post";
+import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
+import type { SearchItem } from "@/lib/search/types";
 import { cn } from "@/util/cn";
+
+import { Icon } from "@/components/react/icon";
+import { SearchForm } from "@/components/react/searchForm";
 import {
 	searchItemMedia,
 	searchItemTypes,
@@ -14,9 +18,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-import type { SearchItem } from "@/lib/search/types";
-import type { Post } from "@/lib/news/post";
-import { Icon } from "@/components/react/icon";
+import { ExternalLinkIcon, NewspaperIcon, SearchIcon } from "lucide-react";
 
 type SearchTab = "all" | "news";
 
@@ -48,7 +50,7 @@ export function Page({
 				// a carousel alone reads as an empty page with a widget on it, so with only
 				// news to show, it's listed the way the news tab lists it
 				<>
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{`Nothing on the site is named “${query}”, but it shows up in ${newsTotal} news ${newsTotal === 1 ? "result" : "results"}.`}
 					</p>
 
@@ -57,7 +59,7 @@ export function Page({
 					{newsTotal > news.length && (
 						<a
 							href={searchHref(query, "news")}
-							className="text-primary w-fit text-sm font-medium hover:underline"
+							className="w-fit text-sm font-medium text-primary hover:underline"
 						>
 							{`See all ${newsTotal} news results →`}
 						</a>
@@ -65,7 +67,7 @@ export function Page({
 				</>
 			) : tab === "all" ? (
 				<>
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{results.length > 0
 							? `${results.length} ${results.length === 1 ? "result" : "results"} for “${query}”`
 							: `No results for “${query}”. Try a shorter or different search.`}
@@ -82,7 +84,7 @@ export function Page({
 				</>
 			) : (
 				<>
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{newsTotal > 0
 							? `${newsTotal} news ${newsTotal === 1 ? "result" : "results"} for “${query}”`
 							: `No news results for “${query}”.`}
@@ -94,7 +96,7 @@ export function Page({
 
 							<a
 								href={newsfeedHref(query)}
-								className="text-primary w-fit text-sm font-medium hover:underline"
+								className="w-fit text-sm font-medium text-primary hover:underline"
 							>
 								{newsTotal > news.length
 									? `See all ${newsTotal} in the newsfeed →`
@@ -145,7 +147,7 @@ function SearchTabs({
 					key={key}
 					href={searchHref(query, key)}
 					aria-current={key === tab ? "page" : undefined}
-					className="text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground -mb-px flex items-center gap-1.5 border-b-2 border-transparent pb-2 font-medium"
+					className="-mb-px flex items-center gap-1.5 border-b-2 border-transparent pb-2 font-medium text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground"
 				>
 					{icon}
 					{label}
@@ -195,7 +197,7 @@ function NewsCarousel({
 								href={post.url}
 								rel="noopener noreferrer"
 								target="_blank"
-								className="group hover:bg-muted/40 flex h-full flex-col overflow-hidden rounded-lg border"
+								className="group flex h-full flex-col overflow-hidden rounded-lg border hover:bg-muted/40"
 							>
 								{/* a post without its own thumbnail falls back to its feed's cover,
 								usually a logo, which is shown whole rather than cropped */}
@@ -204,12 +206,12 @@ function NewsCarousel({
 									alt=""
 									loading="lazy"
 									className={cn(
-										"bg-muted/40 aspect-video w-full border-b",
+										"aspect-video w-full border-b bg-muted/40",
 										post.thumbnail ? "object-cover" : "object-contain p-3",
 									)}
 								/>
 								<div className="flex flex-col gap-1 p-2.5">
-									<span className="text-muted-foreground truncate text-xs">
+									<span className="truncate text-xs text-muted-foreground">
 										{post.feed.name} &middot; {relativeDate(post.date)}
 									</span>
 									<span className="line-clamp-3 text-sm leading-snug font-medium wrap-anywhere group-hover:underline">
@@ -223,7 +225,7 @@ function NewsCarousel({
 
 				<a
 					href={searchHref(query, "news")}
-					className="text-primary w-fit text-sm font-medium hover:underline"
+					className="w-fit text-sm font-medium text-primary hover:underline"
 				>
 					{total > posts.length
 						? `See all ${total} news results →`
@@ -241,8 +243,8 @@ function NewsList({ posts }: { posts: Post[] }) {
 			{posts.map((post) => (
 				<li key={post.url} className="flex gap-4">
 					<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-						<span className="text-muted-foreground text-xs">
-							<span className="text-foreground font-medium">
+						<span className="text-xs text-muted-foreground">
+							<span className="font-medium text-foreground">
 								{post.feed.name}
 							</span>{" "}
 							&middot; {relativeDate(post.date)}
@@ -251,12 +253,12 @@ function NewsList({ posts }: { posts: Post[] }) {
 							href={post.url}
 							rel="noopener noreferrer"
 							target="_blank"
-							className="text-primary w-fit font-serif text-lg leading-snug font-bold wrap-anywhere hover:underline"
+							className="w-fit font-serif text-lg leading-snug font-bold wrap-anywhere text-primary hover:underline"
 						>
 							{post.title}
 						</a>
 						{post.description && (
-							<p className="text-muted-foreground line-clamp-2 text-sm">
+							<p className="line-clamp-2 text-sm text-muted-foreground">
 								{post.description}
 							</p>
 						)}
@@ -282,15 +284,15 @@ function SearchResult({ item, origin }: { item: SearchItem; origin: string }) {
 	return (
 		<li className="flex gap-4">
 			<div
-				className="bg-muted/40 text-muted-foreground mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-md border [&_svg]:size-5"
+				className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-md border bg-muted/40 text-muted-foreground [&_svg]:size-5"
 				style={{ color: item.color }}
 			>
 				{searchItemMedia(item, "size-8 rounded-sm") ?? type.icon}
 			</div>
 
 			<div className="flex min-w-0 flex-1 flex-col gap-0.5">
-				<div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
-					<span className="text-foreground shrink-0 font-medium">
+				<div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+					<span className="shrink-0 font-medium text-foreground">
 						{type.label}
 					</span>
 					<span aria-hidden>·</span>
@@ -303,7 +305,7 @@ function SearchResult({ item, origin }: { item: SearchItem; origin: string }) {
 						target: "_blank",
 						rel: "noopener noreferrer",
 					})}
-					className="text-primary w-fit font-serif text-lg leading-snug font-bold hover:underline"
+					className="w-fit font-serif text-lg leading-snug font-bold text-primary hover:underline"
 				>
 					{item.name}
 					{item.external && (
@@ -317,7 +319,7 @@ function SearchResult({ item, origin }: { item: SearchItem; origin: string }) {
 				</a>
 
 				{item.description && (
-					<p className="text-muted-foreground line-clamp-2 text-sm">
+					<p className="line-clamp-2 text-sm text-muted-foreground">
 						{item.description}
 					</p>
 				)}

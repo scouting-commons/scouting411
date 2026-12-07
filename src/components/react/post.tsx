@@ -1,5 +1,6 @@
-import { TagBadges } from "@/components/react/tagBadges";
 import type { Post } from "@/lib/news/post";
+
+import { TagBadges } from "@/components/react/tagBadges";
 
 export function PostComponent({ post }: { post: Post }) {
 	return (
@@ -29,7 +30,7 @@ export function PostComponent({ post }: { post: Post }) {
 						href={post.url}
 						rel="noopener noreferrer"
 						target="_blank"
-						className="text-primary font-serif text-lg font-bold wrap-anywhere hyphens-auto hover:underline @xl:text-xl"
+						className="font-serif text-lg font-bold wrap-anywhere hyphens-auto text-primary hover:underline @xl:text-xl"
 					>
 						{post.title}
 					</a>

@@ -1,3 +1,6 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
+import { useState } from "react";
+
 import {
 	Dialog,
 	DialogContent,
@@ -5,8 +8,6 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { useHotkey } from "@tanstack/react-hotkeys";
-import { useState } from "react";
 
 /** every shortcut on the site; update this when a hotkey is added or changed */
 const shortcuts: { keys: string[][]; description: string }[] = [
@@ -36,7 +37,7 @@ export function KeyboardShortcuts() {
 					{shortcuts.map((shortcut) => (
 						<div key={shortcut.description} className="contents">
 							<dt>{shortcut.description}</dt>
-							<dd className="text-muted-foreground flex items-center justify-end gap-1.5 text-xs">
+							<dd className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
 								{shortcut.keys.map((combo, i) => (
 									<span key={combo.join("+")} className="contents">
 										{i > 0 && "or"}

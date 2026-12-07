@@ -1,7 +1,8 @@
-import { SquareArrowOutUpRightIcon, type LucideIcon } from "lucide-react";
-import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { cn } from "@/util/cn";
+
 import { Icon } from "@/components/react/icon";
+import { SidebarMenuButton } from "@/components/ui/sidebar";
+import { SquareArrowOutUpRightIcon, type LucideIcon } from "lucide-react";
 
 export function NavLink({
 	href,

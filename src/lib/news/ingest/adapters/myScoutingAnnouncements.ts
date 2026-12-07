@@ -1,6 +1,7 @@
-import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
-import { scoutingApiToken } from "@/infra/scoutingApi";
 import { z } from "zod";
+
+import { scoutingApiToken } from "@/infra/scoutingApi";
+import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 
 /** the announcements behind the my.scouting.org homepage, which has no other public source */
 const announcementsUrl =

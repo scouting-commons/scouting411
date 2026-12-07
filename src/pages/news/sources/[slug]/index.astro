@@ -1,16 +1,17 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import { PostComponent } from "@/components/react/post";
 import { getFeedBySlug, isFeedSlug } from "@/lib/news/feeds/feed";
 import { getFeedMetrics } from "@/lib/news/feeds/metrics";
 import { rpc } from "@/rpc/client";
+
+import Layout from "@/components/layout/Layout.astro";
+import { Icon } from "@/components/react/icon";
+import { PostComponent } from "@/components/react/post";
 import {
 	ArrowLeftIcon,
 	ArrowRightIcon,
 	ExternalLinkIcon,
 	RssIcon,
 } from "lucide-react";
-import { Icon } from "@/components/react/icon";
 
 export const prerender = false;
 
@@ -58,7 +59,7 @@ const links = [
 	<div class="mx-auto flex w-full max-w-4xl flex-col gap-8 p-8">
 		<a
 			href="/news/sources"
-			class="text-primary flex items-center gap-2 self-start text-sm font-medium hover:underline"
+			class="flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
 		>
 			<Icon icon={ArrowLeftIcon} />
 			All sources
@@ -69,16 +70,16 @@ const links = [
 				<img
 					src={feed.coverImageSrc}
 					alt=""
-					class="bg-card size-16 shrink-0 rounded-md border object-contain p-1.5"
+					class="size-16 shrink-0 rounded-md border bg-card object-contain p-1.5"
 				/>
 				<h1 class="font-serif text-3xl font-bold wrap-anywhere hyphens-auto">
 					{feed.name}
 				</h1>
 			</div>
 
-			<p class="text-muted-foreground max-w-prose">{feed.description}</p>
+			<p class="max-w-prose text-muted-foreground">{feed.description}</p>
 
-			<div class="text-muted-foreground flex flex-wrap gap-x-2 text-sm">
+			<div class="flex flex-wrap gap-x-2 text-sm text-muted-foreground">
 				{details.map((detail, i) => (
 					<>
 						{i > 0 && <span aria-hidden="true">·</span>}
@@ -93,7 +94,7 @@ const links = [
 						href={link.href}
 						rel="noopener noreferrer"
 						target="_blank"
-						class="text-primary flex items-center gap-1.5 font-medium hover:underline"
+						class="flex items-center gap-1.5 font-medium text-primary hover:underline"
 					>
 						<Icon icon={link.icon} small />
 						{link.label}
@@ -107,7 +108,7 @@ const links = [
 				<h2 class="font-serif text-xl font-bold">Recent posts</h2>
 				<a
 					href={feed.links.browsePosts}
-					class="text-primary flex items-center gap-2 text-sm font-medium whitespace-nowrap hover:underline"
+					class="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-primary hover:underline"
 				>
 					Browse all
 					<Icon icon={ArrowRightIcon} small />
@@ -115,7 +116,7 @@ const links = [
 			</div>
 
 			{recentPosts.length === 0 ? (
-				<p class="text-muted-foreground text-sm">
+				<p class="text-sm text-muted-foreground">
 					No posts have been indexed from this source yet.
 				</p>
 			) : (

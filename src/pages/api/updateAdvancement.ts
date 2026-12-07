@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
-import { ingestMeritBadges } from "@/lib/advancement/meritBadges/ingest";
-import { ingestRanks } from "@/lib/advancement/ranks/ingest";
+import { CRON_SECRET } from "astro:env/server";
+
+import { sendDevDebugEmail } from "@/infra/email/templates/devDebug";
 import { ingestAdventures } from "@/lib/advancement/adventures/ingest";
 import { ingestAwards } from "@/lib/advancement/awards/ingest";
-import { CRON_SECRET } from "astro:env/server";
-import { sendDevDebugEmail } from "@/infra/email/templates/devDebug";
+import { ingestMeritBadges } from "@/lib/advancement/meritBadges/ingest";
+import { ingestRanks } from "@/lib/advancement/ranks/ingest";
 
 export const prerender = false;
 

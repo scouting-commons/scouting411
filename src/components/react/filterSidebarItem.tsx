@@ -10,7 +10,7 @@ export function FilterSidebarItem({
 	return (
 		<section className="flex flex-col gap-2.5 px-4 py-4">
 			<div className="flex h-6 items-center justify-between gap-2">
-				<h2 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+				<h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
 					{label}
 				</h2>
 				{accessory}

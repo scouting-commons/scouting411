@@ -1,8 +1,8 @@
-import type { adapters } from "@/lib/news/ingest/adapters";
-import type { TagSlug } from "@/lib/tags/types";
 import z from "zod";
 
 import { feedConfigs } from "@/lib/news/feeds/config";
+import type { adapters } from "@/lib/news/ingest/adapters";
+import type { TagSlug } from "@/lib/tags/types";
 
 export type FeedConfig = {
 	name: string;

@@ -1,3 +1,4 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
 import {
 	createContext,
 	useContext,
@@ -5,13 +6,14 @@ import {
 	type ReactNode,
 	type Ref,
 } from "react";
-import { SlidersHorizontalIcon } from "lucide-react";
-import { useHotkey } from "@tanstack/react-hotkeys";
+
+import { cn } from "@/util/cn";
+import { useIsMobile } from "@/util/hooks/use-mobile";
+
+import { Icon } from "@/components/react/icon";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useIsMobile } from "@/util/hooks/use-mobile";
-import { cn } from "@/util/cn";
-import { Icon } from "@/components/react/icon";
+import { SlidersHorizontalIcon } from "lucide-react";
 
 const SecondarySidebarContext = createContext<{
 	label: string;
@@ -62,7 +64,7 @@ export function SecondarySidebar({
 					<Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
 						<SheetContent
 							showCloseButton={false}
-							className="bg-sidebar text-sidebar-foreground gap-0"
+							className="gap-0 bg-sidebar text-sidebar-foreground"
 						>
 							<SheetTitle className="sr-only">{label}</SheetTitle>
 							{sidebar}
@@ -73,7 +75,7 @@ export function SecondarySidebar({
 					<aside
 						aria-label={label}
 						className={cn(
-							"bg-sidebar text-sidebar-foreground border-sidebar-border hidden w-64 shrink-0 flex-col border-l",
+							"hidden w-64 shrink-0 flex-col border-l border-sidebar-border bg-sidebar text-sidebar-foreground",
 							desktopOpen && "md:flex",
 						)}
 					>

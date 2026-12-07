@@ -1,8 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { safe } from "@orpc/client";
 import { z } from "zod";
-import { rpc } from "@/rpc/client";
+
 import { awardSlugSchema } from "@/lib/advancement/awards/types";
+import { rpc } from "@/rpc/client";
 
 export function listAwardsTool(server: McpServer) {
 	server.registerTool(

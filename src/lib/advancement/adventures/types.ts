@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { requirementSchema } from "@/lib/advancement/requirements";
 
 export type Adventure = z.infer<typeof adventureSchema>;

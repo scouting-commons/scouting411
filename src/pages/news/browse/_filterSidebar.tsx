@@ -1,4 +1,26 @@
+import { useForm } from "@tanstack/react-form";
+
+import { feeds } from "@/lib/news/feeds/feed";
+import { type ResolvedQuery, resolveQuery } from "@/lib/news/query/resolve";
+import { type QueryInput, queryInputSchema } from "@/lib/news/query/types";
+import type { PaginatedResults } from "@/lib/news/query/types";
+import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
+import { tags } from "@/lib/tags/tag";
+
+import { CheckboxFilter } from "@/components/react/checkboxFilter";
+import { FilterSidebarItem } from "@/components/react/filterSidebarItem";
+import { Icon } from "@/components/react/icon";
+import { PaginationControl } from "@/components/react/paginate";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+} from "@/components/ui/input-group";
 import {
 	Select,
 	SelectContent,
@@ -8,31 +30,11 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupButton,
-	InputGroupInput,
-} from "@/components/ui/input-group";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { FilterSidebarItem } from "@/components/react/filterSidebarItem";
-import { CheckboxFilter } from "@/components/react/checkboxFilter";
-import { tags } from "@/lib/tags/tag";
-import { feeds } from "@/lib/news/feeds/feed";
-import { type QueryInput, queryInputSchema } from "@/lib/news/query/types";
-import { type ResolvedQuery, resolveQuery } from "@/lib/news/query/resolve";
-import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
-import { useForm } from "@tanstack/react-form";
-import type { PaginatedResults } from "@/lib/news/query/types";
-import {
 	SidebarHeader,
 	SidebarContent,
 	SidebarFooter,
 } from "@/components/ui/sidebar";
-import { PaginationControl } from "@/components/react/paginate";
-import { Button } from "@/components/ui/button";
 import { SearchIcon, XIcon } from "lucide-react";
-import { Icon } from "@/components/react/icon";
 
 /** value -> pretty label for the sort direction select */
 const sortDirectionItems = [
@@ -92,7 +94,7 @@ export function FilterSidebar({
 
 	return (
 		<>
-			<SidebarHeader className="border-sidebar-border gap-0 border-b p-4">
+			<SidebarHeader className="gap-0 border-b border-sidebar-border p-4">
 				<form.Field name="filter.keyword">
 					{(field) => (
 						<InputGroup>
@@ -125,7 +127,7 @@ export function FilterSidebar({
 				</form.Field>
 			</SidebarHeader>
 
-			<SidebarContent className="divide-sidebar-border gap-0 divide-y">
+			<SidebarContent className="gap-0 divide-y divide-sidebar-border">
 				<FilterSidebarItem
 					label="Display"
 					accessory={
@@ -210,7 +212,7 @@ export function FilterSidebar({
 									<Field className="gap-1">
 										<FieldLabel
 											htmlFor={name}
-											className="text-muted-foreground text-xs font-normal"
+											className="text-xs font-normal text-muted-foreground"
 										>
 											{label}
 										</FieldLabel>
@@ -266,7 +268,7 @@ export function FilterSidebar({
 									{feeds.map((feed) => (
 										<li
 											key={feed.slug}
-											className="group/source hover:bg-sidebar-accent flex items-center gap-2 rounded-md px-2 py-1"
+											className="group/source flex items-center gap-2 rounded-md px-2 py-1 hover:bg-sidebar-accent"
 										>
 											<Checkbox
 												id={`source-${feed.slug}`}
@@ -309,22 +311,22 @@ export function FilterSidebar({
 				</form.Field>
 			</SidebarContent>
 
-			<SidebarFooter className="border-sidebar-border gap-2 border-t p-3">
-				<span className="text-muted-foreground text-center text-xs">
+			<SidebarFooter className="gap-2 border-t border-sidebar-border p-3">
+				<span className="text-center text-xs text-muted-foreground">
 					{!results ? (
 						"Loading..."
 					) : results.pagination.totalItems === 0 ? (
 						"No posts"
 					) : (
 						<>
-							<span className="text-foreground font-semibold">
+							<span className="font-semibold text-foreground">
 								{Intl.NumberFormat("en-us").formatRange(
 									results.pagination.firstItemIndex + 1,
 									results.pagination.lastItemIndex + 1,
 								)}
 							</span>
 							{" of "}
-							<span className="text-foreground font-semibold">
+							<span className="font-semibold text-foreground">
 								{Intl.NumberFormat("en-us").format(
 									results.pagination.totalItems,
 								)}

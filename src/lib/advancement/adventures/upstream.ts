@@ -1,13 +1,13 @@
 import { scoutingClient } from "@/infra/scoutingApi";
-import { plainText, slugify } from "@/lib/advancement/upstream";
-import {
-	orderRequirements,
-	parseRequirement,
-} from "@/lib/advancement/parseRequirements";
 import type {
 	Adventure,
 	AdventureDetail,
 } from "@/lib/advancement/adventures/types";
+import {
+	orderRequirements,
+	parseRequirement,
+} from "@/lib/advancement/parseRequirements";
+import { plainText, slugify } from "@/lib/advancement/upstream";
 
 /**
  * upstream still lists adventures from retired programs (2015 through 2021)

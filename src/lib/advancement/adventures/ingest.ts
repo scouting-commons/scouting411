@@ -1,11 +1,11 @@
 import {
-	fetchAdventureDetail,
-	fetchAdventures,
-} from "@/lib/advancement/adventures/upstream";
-import {
 	writeAdventureDetail,
 	writeAdventures,
 } from "@/lib/advancement/adventures/cache";
+import {
+	fetchAdventureDetail,
+	fetchAdventures,
+} from "@/lib/advancement/adventures/upstream";
 import { arrayHasDupes } from "@/util/arrayDupeCheck";
 import { sleep } from "@/util/sleep";
 import { tryCatch } from "@/util/tryCatch";

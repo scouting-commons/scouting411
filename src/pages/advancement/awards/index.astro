@@ -1,8 +1,9 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
 import { awardPath, placeholderImage } from "@/lib/advancement/awards/types";
 import { slugify } from "@/lib/advancement/upstream";
 import { rpc } from "@/rpc/client";
+
+import Layout from "@/components/layout/Layout.astro";
 
 export const prerender = false;
 
@@ -20,7 +21,7 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 
 <Layout title="Awards">
 	<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-8">
-		<p class="border-primary/30 bg-primary/5 rounded-lg border p-4 px-5 text-sm">
+		<p class="rounded-lg border border-primary/30 bg-primary/5 p-4 px-5 text-sm">
 			These requirements are pulled daily from Scouting America's national
 			advancement data. Many awards have no requirements listed there. If
 			something looks wrong here,{" "}
@@ -28,7 +29,7 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 				href="https://github.com/scouting-commons/scouting411/issues/new/choose"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				report an issue
 			</a>
@@ -36,7 +37,7 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 		</p>
 
 		{awards.length === 0 && (
-			<div class="text-muted-foreground rounded-lg border p-6 text-sm">
+			<div class="rounded-lg border p-6 text-sm text-muted-foreground">
 				No awards have been indexed yet.
 			</div>
 		)}
@@ -46,7 +47,7 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 				{programs.map((program) => (
 					<a
 						href={`#${program.slug}`}
-						class="hover:border-primary hover:text-primary rounded-full border px-3 py-1 font-medium transition-colors"
+						class="rounded-full border px-3 py-1 font-medium transition-colors hover:border-primary hover:text-primary"
 					>
 						{program.name}
 					</a>
@@ -63,7 +64,7 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 					{program.awards.map((award) => (
 						<a
 							href={awardPath(award.slug)}
-							class="hover:border-primary group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors"
+							class="group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors hover:border-primary"
 						>
 							<img
 								src={award.images?.small ?? placeholderImage}
@@ -73,7 +74,7 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 								loading="lazy"
 								class="size-20 object-contain"
 							/>
-							<span class="group-hover:text-primary font-serif text-sm font-bold">
+							<span class="font-serif text-sm font-bold group-hover:text-primary">
 								{award.name}
 							</span>
 						</a>

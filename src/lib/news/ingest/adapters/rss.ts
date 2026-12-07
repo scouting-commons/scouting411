@@ -1,6 +1,7 @@
-import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 import { OA_CONFLUENCE_TOKEN } from "astro:env/server";
 import { parseRssFeed } from "feedsmith";
+
+import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 
 /** bearer tokens for feeds behind a login, keyed by the `auth` a feed config names */
 const bearerTokens = {

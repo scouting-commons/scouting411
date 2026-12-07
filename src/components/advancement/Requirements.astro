@@ -22,7 +22,7 @@ const requirementHtml =
 	{headerHtml && (
 		<div
 			class:list={[
-				"bg-muted/50 rounded-lg border p-4 text-sm",
+				"rounded-lg border bg-muted/50 p-4 text-sm",
 				requirementHtml,
 			]}
 			set:html={headerHtml}
@@ -33,7 +33,7 @@ const requirementHtml =
 		requirement.depth === 0 && !requirement.label ? (
 			<div
 				class:list={[
-					"bg-muted/50 rounded-lg border p-4 text-sm",
+					"rounded-lg border bg-muted/50 p-4 text-sm",
 					requirementHtml,
 				]}
 				set:html={requirement.html}
@@ -53,12 +53,12 @@ const requirementHtml =
 							requirement.counselorApproval) && (
 							<div class="flex flex-wrap gap-2 text-xs font-medium">
 								{requirement.choose !== undefined && (
-									<span class="bg-primary/10 text-primary rounded px-2 py-0.5">
+									<span class="rounded bg-primary/10 px-2 py-0.5 text-primary">
 										Complete {requirement.choose} of the following
 									</span>
 								)}
 								{requirement.counselorApproval && (
-									<span class="bg-muted rounded px-2 py-0.5">
+									<span class="rounded bg-muted px-2 py-0.5">
 										Counselor approval required
 									</span>
 								)}
@@ -68,7 +68,7 @@ const requirementHtml =
 				</div>
 				{requirement.footerHtml && (
 					<div
-						class:list={["text-muted-foreground text-sm", requirementHtml]}
+						class:list={["text-sm text-muted-foreground", requirementHtml]}
 						set:html={requirement.footerHtml}
 					/>
 				)}
@@ -79,7 +79,7 @@ const requirementHtml =
 	{footerHtml && (
 		<div
 			class:list={[
-				"text-muted-foreground mt-4 border-t pt-4 text-sm",
+				"mt-4 border-t pt-4 text-sm text-muted-foreground",
 				requirementHtml,
 			]}
 			set:html={footerHtml}

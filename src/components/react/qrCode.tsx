@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+
 import { cn } from "@/util/cn";
 
 /** blank modules around the code, which scanners need to find its edges */

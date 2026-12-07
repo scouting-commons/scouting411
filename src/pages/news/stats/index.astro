@@ -1,9 +1,10 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import { buttonVariants } from "@/components/ui/button";
-import Coverage from "@/pages/news/stats/_Coverage.astro";
 import { getFeedMetrics } from "@/lib/news/feeds/metrics";
+import Coverage from "@/pages/news/stats/_Coverage.astro";
+
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { buttonVariants } from "@/components/ui/button";
 import { RotateCwClockIcon } from "lucide-react";
 
 export const prerender = false;
@@ -46,11 +47,11 @@ const numberFormat = Intl.NumberFormat();
 				</thead>
 				<tbody>
 					{feedRows.map(({ feed, metrics }) => (
-						<tr class="hover:bg-muted border-b last:border-0">
+						<tr class="border-b last:border-0 hover:bg-muted">
 							<td class="px-4 py-3">
 								<a
 									href={feed.links.overview}
-									class="text-primary font-medium wrap-anywhere hyphens-auto hover:underline"
+									class="font-medium wrap-anywhere hyphens-auto text-primary hover:underline"
 								>
 									{feed.name}
 								</a>

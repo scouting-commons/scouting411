@@ -3,18 +3,13 @@
 	"version": "0.0.1",
 	"private": true,
 	"type": "module",
-	"packageManager": "pnpm@10.22.0",
-	"engines": {
-		"node": "24.22.2"
-	},
-	"engineStrict": true,
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
-		"format": "prettier --write .",
-		"format:check": "prettier --check .",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"lint": "eslint \"src/**/*\"",
 		"check": "pnpm run astro check && pnpm run format && pnpm run lint && pnpm run knip && echo '✅ All checks passed.'",
 		"validateResourceLinks": "tsx scripts/validateResourceLinks.ts",
@@ -67,6 +62,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@astrojs/compiler-rs": "^0.5.3",
 		"@eslint/js": "^10.0.1",
 		"@types/he": "^1.2.3",
 		"@types/qrcode": "^1.5.6",
@@ -80,11 +76,14 @@
 		"globals": "^17.13.0",
 		"knip": "^6.43.0",
 		"normalize-url": "^10.0.0",
-		"prettier": "3.9.10",
-		"prettier-plugin-astro": "1.1.2",
-		"prettier-plugin-tailwindcss": "^0.8.1",
+		"oxfmt": "0.81.0",
 		"tsx": "^4.23.15",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.1"
-	}
+	},
+	"engines": {
+		"node": "24.22.2"
+	},
+	"engineStrict": true,
+	"packageManager": "pnpm@10.22.0"
 }

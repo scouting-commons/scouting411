@@ -1,5 +1,6 @@
-import { resend } from "@/infra/email/client";
 import { DEVELOPER_DEBUG_EMAIL } from "astro:env/server";
+
+import { resend } from "@/infra/email/client";
 
 export async function sendDevDebugEmail({
 	text,

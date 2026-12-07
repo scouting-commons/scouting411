@@ -1,14 +1,3 @@
-import { queryPostsProcedure } from "@/rpc/procedures/news/posts";
-import { listFeedsProcedure } from "@/rpc/procedures/news/feeds";
-import { queryResourcesProcedure } from "@/rpc/procedures/resources/resources";
-import {
-	getMeritBadgeProcedure,
-	listMeritBadgesProcedure,
-} from "@/rpc/procedures/advancement/meritBadges";
-import {
-	getRankProcedure,
-	listRanksProcedure,
-} from "@/rpc/procedures/advancement/ranks";
 import {
 	getAdventureProcedure,
 	listAdventuresProcedure,
@@ -17,6 +6,17 @@ import {
 	getAwardProcedure,
 	listAwardsProcedure,
 } from "@/rpc/procedures/advancement/awards";
+import {
+	getMeritBadgeProcedure,
+	listMeritBadgesProcedure,
+} from "@/rpc/procedures/advancement/meritBadges";
+import {
+	getRankProcedure,
+	listRanksProcedure,
+} from "@/rpc/procedures/advancement/ranks";
+import { listFeedsProcedure } from "@/rpc/procedures/news/feeds";
+import { queryPostsProcedure } from "@/rpc/procedures/news/posts";
+import { queryResourcesProcedure } from "@/rpc/procedures/resources/resources";
 import {
 	listSearchItemsProcedure,
 	searchProcedure,

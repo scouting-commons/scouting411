@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
+
 import { AppSidebar } from "@/components/layout/sidebar/appSidebar";
+import { CommandPalette } from "@/components/react/commandPalette";
+import { KeyboardShortcuts } from "@/components/react/keyboardShortcuts";
 import {
 	SidebarInset,
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { CommandPalette } from "@/components/react/commandPalette";
-import { KeyboardShortcuts } from "@/components/react/keyboardShortcuts";
-
 import {
 	TooltipProvider,
 	Tooltip,
@@ -31,7 +31,7 @@ export function AppShell({
 			<SidebarProvider>
 				<AppSidebar url={url} />
 				<SidebarInset>
-					<header className="bg-background h-header fixed top-0 z-10 flex w-full shrink-0 items-center gap-3 border-b px-4 print:hidden">
+					<header className="fixed top-0 z-10 flex h-header w-full shrink-0 items-center gap-3 border-b bg-background px-4 print:hidden">
 						<TooltipProvider>
 							<Tooltip>
 								<TooltipTrigger

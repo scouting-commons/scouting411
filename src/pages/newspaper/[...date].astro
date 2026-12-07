@@ -1,31 +1,32 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import Photo from "@/pages/newspaper/_Photo.astro";
 import { defaultVisibleFeedSlugs } from "@/lib/news/feeds/types";
+import type { Post } from "@/lib/news/post";
 import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
-import { rpc } from "@/rpc/client";
 import { compileIssue } from "@/lib/newspaper/compile";
-import { latestJoke } from "@/lib/newspaper/joke";
-import { rateByValue } from "@/lib/newspaper/rank";
 import { toIsoDate } from "@/lib/newspaper/dates";
 import { formatCounts, formatDate, formatWeek } from "@/lib/newspaper/format";
+import { latestJoke } from "@/lib/newspaper/joke";
+import { rateByValue } from "@/lib/newspaper/rank";
 import {
 	findIssueDate,
 	issueLinks,
 	latestIssueDate,
 	weekOf,
 } from "@/lib/newspaper/schedule";
+import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
+import { getTagBySlug } from "@/lib/tags/tag";
+import Photo from "@/pages/newspaper/_Photo.astro";
+import { rpc } from "@/rpc/client";
+
+import Layout from "@/components/layout/Layout.astro";
+import { Icon } from "@/components/react/icon";
+import { QrCode } from "@/components/react/qrCode";
 import {
 	ArrowLeftIcon,
 	ArrowRightIcon,
 	PlayIcon,
 	PrinterIcon,
 } from "lucide-react";
-import { Icon } from "@/components/react/icon";
-import { getTagBySlug } from "@/lib/tags/tag";
-import type { Post } from "@/lib/news/post";
-import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
-import { QrCode } from "@/components/react/qrCode";
 
 export const prerender = false;
 
@@ -107,13 +108,13 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 <Layout title="The Sunday Bugler">
 	<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-4 md:p-8">
 		<header class="flex flex-col">
-			<div class="text-muted-foreground flex flex-wrap justify-between gap-x-4 border-t border-b-4 border-double py-2 text-xs tracking-widest uppercase">
+			<div class="flex flex-wrap justify-between gap-x-4 border-t border-b-4 border-double py-2 text-xs tracking-widest text-muted-foreground uppercase">
 				<span>{formatDate(issue.date, { dateStyle: "full" })}</span>
 				<div class="flex gap-4">
 					<button
 						type="button"
 						onclick="window.print()"
-						class="hover:text-foreground flex items-center gap-1 uppercase print:hidden"
+						class="flex items-center gap-1 uppercase hover:text-foreground print:hidden"
 					>
 						<Icon icon={PrinterIcon} small />
 						Print
@@ -137,11 +138,11 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 				<h1 class="font-serif text-4xl font-black tracking-tight md:text-6xl">
 					The Sunday Bugler
 				</h1>
-				<p class="text-muted-foreground font-serif italic">
+				<p class="font-serif text-muted-foreground italic">
 					This week in Scouting
 				</p>
 			</div>
-			<div class="text-muted-foreground flex flex-wrap justify-between gap-x-4 border-b py-2 text-xs tracking-widest uppercase">
+			<div class="flex flex-wrap justify-between gap-x-4 border-b py-2 text-xs tracking-widest text-muted-foreground uppercase">
 				<span>{formatWeek(issue)}</span>
 				<span>{formatCounts(issue)}</span>
 			</div>
@@ -151,7 +152,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 			<ol class="flex flex-col divide-y">
 				{ranked.map(({ story, score, confidence }, index) => (
 					<li class="flex gap-4 py-3">
-						<span class="text-muted-foreground w-6 shrink-0 text-right tabular-nums">
+						<span class="w-6 shrink-0 text-right text-muted-foreground tabular-nums">
 							{index + 1}
 						</span>
 						<span class="w-10 shrink-0 font-bold tabular-nums">
@@ -166,12 +167,12 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 							>
 								{story.title}
 							</a>
-							<span class="text-muted-foreground text-xs">
+							<span class="text-xs text-muted-foreground">
 								{story.feed.name} · {weekday(story)} · confidence{" "}
 								{confidence.toFixed(2)}
 							</span>
 							{story.description && (
-								<p class="text-muted-foreground line-clamp-2 text-sm">
+								<p class="line-clamp-2 text-sm text-muted-foreground">
 									{story.description}
 								</p>
 							)}
@@ -180,7 +181,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 				))}
 			</ol>
 		) : issue.storyCount === 0 ? (
-			<p class="text-muted-foreground text-center font-serif italic">
+			<p class="text-center font-serif text-muted-foreground italic">
 				Nothing was posted this week.
 			</p>
 		) : (
@@ -192,7 +193,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 								{issue.lead.thumbnail && (
 									<Photo src={issue.lead.thumbnail} fit="capped" />
 								)}
-								<span class="text-primary text-xs font-bold tracking-widest uppercase">
+								<span class="text-xs font-bold tracking-widest text-primary uppercase">
 									{leadTags.map((tag) => (
 										<>
 											<a href={tag.links.page} class="hover:underline">
@@ -217,8 +218,8 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 									{issue.lead.title}
 								</a>
 								{/* a dateline: the day leads into the description, or stands alone without one */}
-								<p class="text-muted-foreground font-serif text-lg leading-relaxed hyphens-auto">
-									<span class="text-foreground text-sm font-bold tracking-widest uppercase">
+								<p class="font-serif text-lg leading-relaxed hyphens-auto text-muted-foreground">
+									<span class="text-sm font-bold tracking-widest text-foreground uppercase">
 										{weekday(issue.lead)}
 									</span>
 									{issue.lead.description && ` - ${issue.lead.description}`}
@@ -244,7 +245,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 													{post.title}
 												</a>
 												{post.description && (
-													<p class="text-muted-foreground line-clamp-3 font-serif leading-relaxed hyphens-auto">
+													<p class="line-clamp-3 font-serif leading-relaxed hyphens-auto text-muted-foreground">
 														{post.description}
 													</p>
 												)}
@@ -307,7 +308,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 							<section class={sideSection}>
 								<h2 class={sideLabel}>On The Air</h2>
 								{issue.episodes.map((post) => (
-									<article class="bg-muted flex flex-col items-start gap-3 rounded-lg border p-4">
+									<article class="flex flex-col items-start gap-3 rounded-lg border bg-muted p-4">
 										<a
 											href={post.feed.links.overview}
 											class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:underline"
@@ -332,7 +333,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 											rel="noopener noreferrer"
 											target="_blank"
 											aria-label="Listen to this episode"
-											class="bg-background text-foreground flex size-9 items-center justify-center rounded-full"
+											class="flex size-9 items-center justify-center rounded-full bg-background text-foreground"
 										>
 											<Icon icon={PlayIcon} small />
 										</a>
@@ -367,7 +368,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 										{eagleProject.feed.name}
 									</a>
 									{eagleProject.description && (
-										<p class="text-muted-foreground line-clamp-3 font-serif leading-relaxed hyphens-auto">
+										<p class="line-clamp-3 font-serif leading-relaxed hyphens-auto text-muted-foreground">
 											{eagleProject.description}
 										</p>
 									)}
@@ -382,9 +383,9 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 									href={resource.url}
 									rel="noopener noreferrer"
 									target="_blank"
-									class="group bg-muted flex flex-col gap-2 rounded-lg border p-4"
+									class="group flex flex-col gap-2 rounded-lg border bg-muted p-4"
 								>
-									<span class="text-muted-foreground flex items-baseline justify-between gap-2 text-xs">
+									<span class="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
 										<span class="font-bold tracking-widest uppercase">
 											{getResourceTypeBySlug(resource.type).name}
 										</span>
@@ -395,7 +396,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 									<span class="font-serif text-lg leading-snug font-bold wrap-anywhere hyphens-auto group-hover:underline">
 										{resource.title}
 									</span>
-									<p class="text-muted-foreground line-clamp-3 font-serif leading-relaxed hyphens-auto">
+									<p class="line-clamp-3 font-serif leading-relaxed hyphens-auto text-muted-foreground">
 										{resource.description}
 									</p>
 								</a>
@@ -466,10 +467,10 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 				</div>
 
 				{fluffFeatured.length > 0 && (
-					<section class="bg-muted/40 flex flex-col gap-6 rounded-lg p-6 md:p-8">
+					<section class="flex flex-col gap-6 rounded-lg bg-muted/40 p-6 md:p-8">
 						<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b pb-4">
 							<h2 class="font-serif text-2xl font-bold">Cracker Barrel</h2>
-							<span class="text-muted-foreground font-serif italic">
+							<span class="font-serif text-muted-foreground italic">
 								People and moments from around Scouting
 							</span>
 						</div>
@@ -489,7 +490,7 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 										{post.title}
 									</a>
 									{post.description && (
-										<p class="text-muted-foreground line-clamp-3 font-serif leading-relaxed hyphens-auto">
+										<p class="line-clamp-3 font-serif leading-relaxed hyphens-auto text-muted-foreground">
 											{post.description}
 										</p>
 									)}
@@ -571,18 +572,18 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 		<nav class="grid grid-cols-3 items-center gap-4 text-sm font-medium print:hidden">
 			<a
 				href={links.previous}
-				class="text-primary flex items-center gap-2 hover:underline"
+				class="flex items-center gap-2 text-primary hover:underline"
 			>
 				<Icon icon={ArrowLeftIcon} small />
 				Previous issue
 			</a>
-			<a href={browseHref} class="text-primary text-center hover:underline">
+			<a href={browseHref} class="text-center text-primary hover:underline">
 				Browse this edition's news
 			</a>
 			{links.next && (
 				<a
 					href={links.next}
-					class="text-primary flex items-center justify-end gap-2 hover:underline"
+					class="flex items-center justify-end gap-2 text-primary hover:underline"
 				>
 					Next issue
 					<Icon icon={ArrowRightIcon} small />

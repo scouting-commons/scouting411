@@ -1,5 +1,9 @@
-import { NavLink } from "@/components/layout/sidebar/navLink";
+import { tags } from "@/lib/tags/tag";
+
 import { NavGroup } from "@/components/layout/sidebar/navGroup";
+import { NavLink } from "@/components/layout/sidebar/navLink";
+import { CommandPaletteTrigger } from "@/components/react/commandPalette";
+import { DarkModeControl } from "@/components/react/darkModeControl";
 import { Badge } from "@/components/ui/badge";
 import {
 	Sidebar,
@@ -7,6 +11,7 @@ import {
 	SidebarContent,
 	SidebarFooter,
 } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import {
 	BookMarkedIcon,
 	BlocksIcon,
@@ -22,28 +27,23 @@ import {
 	RibbonIcon,
 	TagIcon,
 } from "lucide-react";
-import { DarkModeControl } from "@/components/react/darkModeControl";
-import { TooltipProvider } from "@/components/ui/tooltip";
-
-import { CommandPaletteTrigger } from "@/components/react/commandPalette";
-import { tags } from "@/lib/tags/tag";
 
 export function AppSidebar({ url }: { url: URL }) {
 	return (
 		<Sidebar
-			className="border-sidebar-border border-r"
+			className="border-r border-sidebar-border"
 			aria-label="Main sidebar"
 		>
-			<SidebarHeader className="border-sidebar-border h-header flex shrink-0 flex-row items-center justify-between gap-2 border-b px-4">
+			<SidebarHeader className="flex h-header shrink-0 flex-row items-center justify-between gap-2 border-b border-sidebar-border px-4">
 				<a
 					href="/"
-					className="font-display text-sidebar-primary text-lg font-extrabold"
+					className="font-display text-lg font-extrabold text-sidebar-primary"
 				>
 					Scouting411
 				</a>
 				<Badge
 					variant="secondary"
-					className="text-sidebar-foreground/70 font-mono"
+					className="font-mono text-sidebar-foreground/70"
 				>
 					alpha
 				</Badge>
@@ -156,11 +156,11 @@ export function AppSidebar({ url }: { url: URL }) {
 				</div>
 			</SidebarContent>
 
-			<SidebarFooter className="border-sidebar-border gap-3 border-t px-4 py-4">
+			<SidebarFooter className="gap-3 border-t border-sidebar-border px-4 py-4">
 				<div className="flex items-center justify-between gap-2">
 					<nav
 						aria-label="Site"
-						className="text-sidebar-foreground/70 flex gap-3 text-xs"
+						className="flex gap-3 text-xs text-sidebar-foreground/70"
 					>
 						<a href="/about" className="hover:text-sidebar-foreground">
 							About
@@ -179,14 +179,14 @@ export function AppSidebar({ url }: { url: URL }) {
 						<DarkModeControl />
 					</TooltipProvider>
 				</div>
-				<div className="text-sidebar-foreground/50 flex flex-col gap-0.5 text-xs">
+				<div className="flex flex-col gap-0.5 text-xs text-sidebar-foreground/50">
 					<span>
 						A project by{" "}
 						<a
 							href="https://scoutingcommons.org"
 							rel="noopener noreferrer"
 							target="_blank"
-							className="hover:text-sidebar-foreground underline underline-offset-2"
+							className="underline underline-offset-2 hover:text-sidebar-foreground"
 						>
 							Scouting Commons
 						</a>

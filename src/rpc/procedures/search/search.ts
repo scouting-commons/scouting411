@@ -1,8 +1,9 @@
-import { os } from "@orpc/server";
 import { openapi } from "@orpc/openapi";
+import { os } from "@orpc/server";
 import { z } from "zod";
-import { loadSearchItems } from "@/lib/search/sources";
+
 import { searchItems } from "@/lib/search/search";
+import { loadSearchItems } from "@/lib/search/sources";
 import { searchItemSchema, searchResultSchema } from "@/lib/search/types";
 
 export const listSearchItemsProcedure = os

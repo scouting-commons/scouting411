@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
-import { CompassIcon, ExternalLinkIcon, RssIcon, TagIcon } from "lucide-react";
+
 import type { SearchItem } from "@/lib/search/types";
 import { cn } from "@/util/cn";
+
 import { Icon } from "@/components/react/icon";
+import { CompassIcon, ExternalLinkIcon, RssIcon, TagIcon } from "lucide-react";
 
 /** how each type of search item is labelled, in display order */
 export const searchItemTypes: Record<

@@ -1,6 +1,6 @@
-import { Checkbox } from "@/components/ui/checkbox";
-import { Button } from "@/components/ui/button";
 import { FilterSidebarItem } from "@/components/react/filterSidebarItem";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 
 /**
  * a checklist over a fixed set of options. none checked means no filter, which
@@ -39,7 +39,7 @@ export function CheckboxFilter<Slug extends string>({
 				{options.map((option) => (
 					<li
 						key={option.slug}
-						className="group/option hover:bg-sidebar-accent flex items-center gap-2 rounded-md px-2 py-1"
+						className="group/option flex items-center gap-2 rounded-md px-2 py-1 hover:bg-sidebar-accent"
 					>
 						<Checkbox
 							id={`${label}-${option.slug}`}

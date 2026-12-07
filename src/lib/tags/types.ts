@@ -1,4 +1,5 @@
 import z from "zod";
+
 import { tagConfigs } from "@/lib/tags/config";
 
 export type TagConfig = {

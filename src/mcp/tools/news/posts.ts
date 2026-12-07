@@ -1,4 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/server";
+
 import { queryInputSchema } from "@/lib/news/query/types";
 import { rpc } from "@/rpc/client";
 

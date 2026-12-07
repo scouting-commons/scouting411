@@ -1,7 +1,7 @@
-import { tagConfigs } from "@/lib/tags/config";
-import type { Tag, TagConfig, TagConfigEntry, TagSlug } from "@/lib/tags/types";
 import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
 import { queryResourcesUrlParams } from "@/lib/resources/urlParams";
+import { tagConfigs } from "@/lib/tags/config";
+import type { Tag, TagConfig, TagConfigEntry, TagSlug } from "@/lib/tags/types";
 
 /** the list of all tags, hydrated and alphabetized */
 export const tags = tagConfigs

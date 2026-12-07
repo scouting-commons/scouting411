@@ -1,9 +1,10 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { safe } from "@orpc/client";
 import { z } from "zod";
-import { rpc } from "@/rpc/client";
+
 import { adventureSlugSchema } from "@/lib/advancement/adventures/types";
 import { rankSlugSchema } from "@/lib/advancement/ranks/types";
+import { rpc } from "@/rpc/client";
 
 export function listAdventuresTool(server: McpServer) {
 	server.registerTool(

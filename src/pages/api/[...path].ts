@@ -1,14 +1,15 @@
 export const prerender = false;
 
-import type { APIRoute } from "astro";
-import { onError } from "@orpc/server";
-import { CORSHandlerPlugin } from "@orpc/server/plugins";
 import { OpenAPIGenerator } from "@orpc/openapi";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferenceHandlerPlugin } from "@orpc/openapi/plugins";
+import { onError } from "@orpc/server";
+import { CORSHandlerPlugin } from "@orpc/server/plugins";
 import { ZodToJsonSchemaConverter } from "@orpc/zod";
-import { router } from "@/rpc/router";
+import type { APIRoute } from "astro";
+
 import { feedPaths } from "@/rpc/openapi/feedPaths";
+import { router } from "@/rpc/router";
 
 const generator = new OpenAPIGenerator({
 	converters: [new ZodToJsonSchemaConverter()],

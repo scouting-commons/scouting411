@@ -1,9 +1,8 @@
-import { defineConfig, fontProviders, envField } from "astro/config";
-
-import tailwindcss from "@tailwindcss/vite";
-import sitemap from "@astrojs/sitemap";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig, fontProviders, envField } from "astro/config";
 
 import { feeds } from "./src/lib/news/feeds/feed";
 import { tags } from "./src/lib/tags/tag";

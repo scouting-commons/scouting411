@@ -1,9 +1,10 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
 import { meritBadgePath } from "@/lib/advancement/meritBadges/types";
 import { rpc } from "@/rpc/client";
-import { Grid3x3Icon, StarIcon } from "lucide-react";
+
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { Grid3x3Icon, StarIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -34,7 +35,7 @@ const shownBadges = eagleOnly
 
 <Layout title="Merit Badges">
 	<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-8">
-		<p class="border-primary/30 bg-primary/5 rounded-lg border p-4 px-5 text-sm">
+		<p class="rounded-lg border border-primary/30 bg-primary/5 p-4 px-5 text-sm">
 			These requirements are pulled daily from Scouting America's national
 			advancement data, but the official source can always be browsed directly
 			at{" "}
@@ -42,7 +43,7 @@ const shownBadges = eagleOnly
 				href="https://www.scouting.org/skills/merit-badges/all/"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				scouting.org
 			</a>
@@ -51,7 +52,7 @@ const shownBadges = eagleOnly
 				href="https://github.com/scouting-commons/scouting411/issues/new/choose"
 				rel="noopener noreferrer"
 				target="_blank"
-				class="text-primary wrap-anywhere hyphens-auto hover:underline"
+				class="wrap-anywhere hyphens-auto text-primary hover:underline"
 			>
 				report an issue
 			</a>
@@ -59,7 +60,7 @@ const shownBadges = eagleOnly
 		</p>
 
 		{meritBadges.length === 0 && (
-			<div class="text-muted-foreground rounded-lg border p-6 text-sm">
+			<div class="rounded-lg border p-6 text-sm text-muted-foreground">
 				No merit badges have been indexed yet.
 			</div>
 		)}
@@ -70,7 +71,7 @@ const shownBadges = eagleOnly
 					<a
 						href={tab.href}
 						aria-current={tab.eagleOnly === eagleOnly ? "page" : undefined}
-						class="text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground -mb-px flex items-center gap-1.5 border-b-2 border-transparent pb-2 font-medium"
+						class="-mb-px flex items-center gap-1.5 border-b-2 border-transparent pb-2 font-medium text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground"
 					>
 						<Icon icon={tab.icon} />
 						{tab.label}
@@ -84,7 +85,7 @@ const shownBadges = eagleOnly
 				<a
 					href={meritBadgePath(badge.slug)}
 					class:list={[
-						"hover:border-primary group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors",
+						"group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors hover:border-primary",
 						badge.eagleRequired && "border-primary/40 bg-primary/5",
 					]}
 				>
@@ -96,12 +97,12 @@ const shownBadges = eagleOnly
 						loading="lazy"
 						class="size-20"
 					/>
-					<span class="group-hover:text-primary font-serif text-sm font-bold">
+					<span class="font-serif text-sm font-bold group-hover:text-primary">
 						{badge.eagleRequired && (
 							<>
 								<Icon
 									icon={StarIcon}
-									className="fill-current text-primary mr-1"
+									className="mr-1 fill-current text-primary"
 								/>
 								<span class="sr-only">Eagle required:</span>
 							</>

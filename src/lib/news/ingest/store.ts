@@ -1,9 +1,10 @@
+import { count, desc, eq, isNull } from "drizzle-orm";
+
 import { db } from "@/infra/db/client";
 import { posts } from "@/infra/db/schema";
-import type { PostData } from "@/lib/news/ingest/types";
 import type { FeedSlug } from "@/lib/news/feeds/types";
+import type { PostData } from "@/lib/news/ingest/types";
 import type { TagSlug } from "@/lib/tags/types";
-import { count, desc, eq, isNull } from "drizzle-orm";
 
 /** the url of every post stored for a feed */
 export async function getStoredUrls(feedSlug: FeedSlug) {

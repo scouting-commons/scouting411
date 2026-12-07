@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
-import { getFeedBySlug } from "@/lib/news/feeds/feed";
 import { generateAtomFeed } from "feedsmith";
-import { rpc } from "@/rpc/client";
+
+import { getFeedBySlug } from "@/lib/news/feeds/feed";
 import { isFeedSlug } from "@/lib/news/feeds/feed";
+import { rpc } from "@/rpc/client";
 
 export const prerender = false;
 

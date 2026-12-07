@@ -1,5 +1,5 @@
-import { fetchRankDetail, fetchRanks } from "@/lib/advancement/ranks/upstream";
 import { writeRankDetail, writeRanks } from "@/lib/advancement/ranks/cache";
+import { fetchRankDetail, fetchRanks } from "@/lib/advancement/ranks/upstream";
 import { arrayHasDupes } from "@/util/arrayDupeCheck";
 import { sleep } from "@/util/sleep";
 import { tryCatch } from "@/util/tryCatch";

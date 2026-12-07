@@ -1,6 +1,7 @@
-import { rpc } from "@/rpc/client";
 import type { McpServer } from "@modelcontextprotocol/server";
+
 import { queryResourcesInputSchema } from "@/lib/resources/types";
+import { rpc } from "@/rpc/client";
 
 export function queryResourcesTool(server: McpServer) {
 	server.registerTool(

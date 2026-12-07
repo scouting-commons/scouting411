@@ -1,10 +1,11 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
 import { defaultVisibleFeedSlugs } from "@/lib/news/feeds/types";
 import { getNewspaperArchive } from "@/lib/newspaper/archive";
-import { issueLinks } from "@/lib/newspaper/schedule";
 import { formatCounts, formatDate, formatWeek } from "@/lib/newspaper/format";
+import { issueLinks } from "@/lib/newspaper/schedule";
 import { rpc } from "@/rpc/client";
+
+import Layout from "@/components/layout/Layout.astro";
 
 export const prerender = false;
 
@@ -19,7 +20,7 @@ const issues = await getNewspaperArchive(posts);
 <Layout title="The Sunday Bugler: Archive">
 	<div class="mx-auto flex w-full max-w-6xl flex-col gap-10 p-4 md:p-8">
 		<header class="flex flex-col">
-			<div class="text-muted-foreground flex flex-wrap justify-between gap-x-4 border-t border-b-4 border-double py-2 text-xs tracking-widest uppercase">
+			<div class="flex flex-wrap justify-between gap-x-4 border-t border-b-4 border-double py-2 text-xs tracking-widest text-muted-foreground uppercase">
 				<a href="/newspaper" class="hover:text-foreground">
 					Latest issue
 				</a>
@@ -29,11 +30,11 @@ const issues = await getNewspaperArchive(posts);
 				<h1 class="font-serif text-4xl font-black tracking-tight md:text-6xl">
 					The Sunday Bugler
 				</h1>
-				<p class="text-muted-foreground font-serif italic">
+				<p class="font-serif text-muted-foreground italic">
 					This week in Scouting
 				</p>
 			</div>
-			<div class="text-muted-foreground flex flex-wrap justify-between gap-x-4 border-b py-2 text-xs tracking-widest uppercase">
+			<div class="flex flex-wrap justify-between gap-x-4 border-b py-2 text-xs tracking-widest text-muted-foreground uppercase">
 				<span>Archive</span>
 				<span>{issues.length} issues</span>
 			</div>
@@ -43,13 +44,13 @@ const issues = await getNewspaperArchive(posts);
 			{issues.map((issue) => (
 				<a
 					href={issueLinks(issue.date).self}
-					class="group border-foreground/40 grid gap-4 border-t py-6 md:grid-cols-[12rem_1fr]"
+					class="group grid gap-4 border-t border-foreground/40 py-6 md:grid-cols-[12rem_1fr]"
 				>
 					<div class="flex flex-col">
 						<span class="font-serif text-xl font-bold">
 							{formatDate(issue.date, { dateStyle: "long" })}
 						</span>
-						<span class="text-muted-foreground text-xs tracking-widest uppercase">
+						<span class="text-xs tracking-widest text-muted-foreground uppercase">
 							{formatWeek(issue)}
 						</span>
 					</div>
@@ -57,7 +58,7 @@ const issues = await getNewspaperArchive(posts);
 						<div class="flex min-w-0 flex-1 flex-col gap-1">
 							{issue.lead && (
 								<>
-									<span class="text-primary text-xs font-bold tracking-widest uppercase">
+									<span class="text-xs font-bold tracking-widest text-primary uppercase">
 										Top story · {issue.lead.feed.name}
 									</span>
 									<span class="font-serif text-lg leading-snug font-bold wrap-anywhere hyphens-auto group-hover:underline">
@@ -65,7 +66,7 @@ const issues = await getNewspaperArchive(posts);
 									</span>
 								</>
 							)}
-							<span class="text-muted-foreground text-sm">
+							<span class="text-sm text-muted-foreground">
 								{formatCounts(issue)}
 							</span>
 						</div>

@@ -1,12 +1,14 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import Requirements from "@/components/advancement/Requirements.astro";
-import { rankPath } from "@/lib/advancement/ranks/types";
-import { adventurePath } from "@/lib/advancement/adventures/types";
-import { rpc } from "@/rpc/client";
 import { safe } from "@orpc/client";
-import { ArrowLeftIcon } from "lucide-react";
+
+import { adventurePath } from "@/lib/advancement/adventures/types";
+import { rankPath } from "@/lib/advancement/ranks/types";
+import { rpc } from "@/rpc/client";
+
+import Requirements from "@/components/advancement/Requirements.astro";
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { ArrowLeftIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -33,7 +35,7 @@ const adventures = await rpc.advancement.adventures.list({ rank: rank.slug });
 	<div class="mx-auto flex w-full max-w-4xl flex-col gap-8 p-8">
 		<a
 			href="/advancement/ranks"
-			class="text-primary flex items-center gap-2 self-start text-sm font-medium hover:underline"
+			class="flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
 		>
 			<Icon icon={ArrowLeftIcon} />
 			All ranks
@@ -52,8 +54,8 @@ const adventures = await rpc.advancement.adventures.list({ rank: rank.slug });
 				<h1 class="font-serif text-3xl font-bold wrap-anywhere hyphens-auto">
 					{rank.name}
 				</h1>
-				<div class="text-muted-foreground text-sm">{rank.program}</div>
-				<div class="text-muted-foreground text-sm">
+				<div class="text-sm text-muted-foreground">{rank.program}</div>
+				<div class="text-sm text-muted-foreground">
 					{version.version} requirements
 				</div>
 			</div>
@@ -73,7 +75,7 @@ const adventures = await rpc.advancement.adventures.list({ rank: rank.slug });
 							class:list={[
 								"rounded-full border px-3 py-1 font-medium transition-colors",
 								option === version
-									? "bg-primary text-primary-foreground border-primary"
+									? "border-primary bg-primary text-primary-foreground"
 									: "hover:border-primary hover:text-primary",
 							]}
 						>
@@ -98,7 +100,7 @@ const adventures = await rpc.advancement.adventures.list({ rank: rank.slug });
 					{adventures.map((adventure) => (
 						<a
 							href={adventurePath(adventure.slug)}
-							class="hover:border-primary group flex items-center gap-3 rounded-lg border p-2 transition-colors"
+							class="group flex items-center gap-3 rounded-lg border p-2 transition-colors hover:border-primary"
 						>
 							<img
 								src={adventure.images.small}
@@ -108,10 +110,10 @@ const adventures = await rpc.advancement.adventures.list({ rank: rank.slug });
 								loading="lazy"
 								class="size-10 shrink-0 object-contain"
 							/>
-							<span class="group-hover:text-primary min-w-0 flex-1 text-sm font-medium">
+							<span class="min-w-0 flex-1 text-sm font-medium group-hover:text-primary">
 								{adventure.name}
 							</span>
-							<span class="text-muted-foreground text-xs">
+							<span class="text-xs text-muted-foreground">
 								{adventure.required ? "Required" : "Elective"}
 							</span>
 						</a>

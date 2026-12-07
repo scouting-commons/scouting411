@@ -1,10 +1,12 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import Requirements from "@/components/advancement/Requirements.astro";
-import { rpc } from "@/rpc/client";
 import { safe } from "@orpc/client";
-import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
+
+import { rpc } from "@/rpc/client";
+
+import Requirements from "@/components/advancement/Requirements.astro";
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -30,7 +32,7 @@ const versionEffective = meritBadge.versionEffective
 	<div class="mx-auto flex w-full max-w-4xl flex-col gap-8 p-8">
 		<a
 			href="/advancement/merit-badges"
-			class="text-primary flex items-center gap-2 self-start text-sm font-medium hover:underline"
+			class="flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
 		>
 			<Icon icon={ArrowLeftIcon} />
 			All merit badges
@@ -50,16 +52,16 @@ const versionEffective = meritBadge.versionEffective
 					{meritBadge.name}
 				</h1>
 				{meritBadge.eagleRequired && (
-					<div class="text-muted-foreground text-sm">Required for Eagle</div>
+					<div class="text-sm text-muted-foreground">Required for Eagle</div>
 				)}
 				<div class="flex flex-wrap gap-2 text-xs">
 					{meritBadge.categories.map((category) => (
-						<span class="bg-muted rounded-full px-2.5 py-0.5 font-medium">
+						<span class="rounded-full bg-muted px-2.5 py-0.5 font-medium">
 							{category.name}
 						</span>
 					))}
 				</div>
-				<div class="text-muted-foreground text-sm">
+				<div class="text-sm text-muted-foreground">
 					{versionEffective
 						? `${meritBadge.version} requirements, effective ${versionEffective}`
 						: `${meritBadge.version} requirements`}
@@ -68,7 +70,7 @@ const versionEffective = meritBadge.versionEffective
 					href={meritBadge.url}
 					rel="noopener noreferrer"
 					target="_blank"
-					class="text-primary flex items-center gap-2 text-sm font-medium hover:underline"
+					class="flex items-center gap-2 text-sm font-medium text-primary hover:underline"
 				>
 					View on scouting.org
 					<Icon icon={ExternalLinkIcon} />

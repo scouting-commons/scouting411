@@ -1,5 +1,6 @@
-import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 import { parse, type HTMLElement } from "node-html-parser";
+
+import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 import { sleep } from "@/util/sleep";
 
 /** the news listing, a server-rendered drupal view */

@@ -1,5 +1,6 @@
-import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 import { z } from "zod";
+
+import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 import { sleep } from "@/util/sleep";
 
 type WordpressAdapterOpts = {

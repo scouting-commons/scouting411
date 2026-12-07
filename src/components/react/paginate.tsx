@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Icon } from "@/components/react/icon";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 export function PaginationControl({
 	page,

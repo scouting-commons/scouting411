@@ -1,10 +1,10 @@
 import { scoutingClient } from "@/infra/scoutingApi";
-import { plainText, slugify } from "@/lib/advancement/upstream";
+import type { Award, AwardDetail } from "@/lib/advancement/awards/types";
 import {
 	orderRequirements,
 	parseRequirement,
 } from "@/lib/advancement/parseRequirements";
-import type { Award, AwardDetail } from "@/lib/advancement/awards/types";
+import { plainText, slugify } from "@/lib/advancement/upstream";
 
 /**
  * fetch the list of awards, ordered by program and then name. left out are

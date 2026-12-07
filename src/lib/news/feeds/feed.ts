@@ -1,7 +1,7 @@
-import type { FeedConfigEntry, Feed } from "@/lib/news/feeds/types";
-import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
 import { feedConfigs } from "@/lib/news/feeds/config";
+import type { FeedConfigEntry, Feed } from "@/lib/news/feeds/types";
 import { type FeedSlug, feedSlugSchema } from "@/lib/news/feeds/types";
+import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
 
 /** the list of all feeds, hydrated and alphabetized */
 export const feeds = feedConfigs

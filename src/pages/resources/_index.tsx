@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
-import { CardFeed } from "@/components/react/cardFeed";
-import { Resource } from "@/components/react/resource";
+
+import { queryResources } from "@/lib/resources/query";
+import type { QueryResourcesInput } from "@/lib/resources/types";
+import { queryResourcesUrlParams } from "@/lib/resources/urlParams";
+import { FilterSidebar } from "@/pages/resources/_filterSidebar";
+
 import {
 	SecondarySidebar,
 	SecondarySidebarTrigger,
 } from "@/components/layout/sidebar/secondarySidebar";
-import { FilterSidebar } from "@/pages/resources/_filterSidebar";
-import { queryResources } from "@/lib/resources/query";
-import type { QueryResourcesInput } from "@/lib/resources/types";
-import { queryResourcesUrlParams } from "@/lib/resources/urlParams";
+import { CardFeed } from "@/components/react/cardFeed";
+import { Resource } from "@/components/react/resource";
 
 /**
  * resources are static config, so the island queries them locally rather than
@@ -33,7 +35,7 @@ export function Page({ initialQuery }: { initialQuery: QueryResourcesInput }) {
 		>
 			<div className="flex flex-1 flex-col gap-5 p-8">
 				<div className="flex items-center justify-between gap-4">
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{`${resources.length} results`}
 					</p>
 					<SecondarySidebarTrigger />
@@ -44,7 +46,7 @@ export function Page({ initialQuery }: { initialQuery: QueryResourcesInput }) {
 						<div className="text-xl">
 							No resources found matching your filters.
 						</div>
-						<div className="text-muted-foreground text-sm">
+						<div className="text-sm text-muted-foreground">
 							Try selecting different filters.
 						</div>
 					</div>

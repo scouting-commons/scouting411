@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+
 import { rpc } from "@/rpc/client";
 
 export function searchTool(server: McpServer) {

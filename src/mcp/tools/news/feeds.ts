@@ -1,4 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/server";
+
 import { rpc } from "@/rpc/client";
 
 /**

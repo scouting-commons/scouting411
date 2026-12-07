@@ -1,8 +1,9 @@
-import { TagIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { getTagBySlug } from "@/lib/tags/tag";
 import type { TagSlug } from "@/lib/tags/types";
 import { cn } from "@/util/cn";
+
+import { Badge } from "@/components/ui/badge";
+import { TagIcon } from "lucide-react";
 
 /** a row of badges linking to each tag's hub. renders nothing without tags */
 export function TagBadges({ tags }: { tags: TagSlug[] }) {

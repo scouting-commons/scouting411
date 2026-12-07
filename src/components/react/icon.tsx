@@ -1,5 +1,6 @@
-import type { LucideIcon, LucideProps } from "lucide-react";
 import { cn } from "@/util/cn";
+
+import type { LucideIcon, LucideProps } from "lucide-react";
 
 /** Renders a lucide icon sized and aligned to the surrounding text, so it sits inline or in a flex row without extra classes. */
 export function Icon({

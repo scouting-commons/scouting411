@@ -1,8 +1,8 @@
-import { defineConfig } from "eslint/config";
 import js from "@eslint/js";
+import eslintPluginAstro from "eslint-plugin-astro";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import eslintPluginAstro from "eslint-plugin-astro";
 export default defineConfig([
 	{
 		files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],

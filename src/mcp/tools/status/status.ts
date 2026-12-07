@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { safe } from "@orpc/client";
+
 import { rpc } from "@/rpc/client";
 
 export function getSystemStatusTool(server: McpServer) {

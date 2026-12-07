@@ -1,10 +1,10 @@
+import { Icon } from "@/components/react/icon";
 import {
 	BlocksIcon,
 	GitBranchIcon,
 	SquareArrowOutUpRightIcon,
 	TriangleAlertIcon,
 } from "lucide-react";
-import { Icon } from "@/components/react/icon";
 
 export function Page() {
 	return (
@@ -26,13 +26,13 @@ export function Page() {
 
 				<a
 					href="/api"
-					className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-2 self-start rounded-md px-4 py-2 text-sm font-semibold"
+					className="flex items-center gap-2 self-start rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
 				>
 					API Reference
 					<Icon icon={SquareArrowOutUpRightIcon} />
 				</a>
 
-				<div className="border-primary/30 bg-primary/5 flex gap-3 rounded-lg border p-4 text-sm">
+				<div className="flex gap-3 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
 					<Icon icon={TriangleAlertIcon} className="mt-1" />
 					<span>
 						The API is not versioned and is still subject to major breaking
@@ -49,7 +49,7 @@ export function Page() {
 				</p>
 				<a
 					href="/integrations"
-					className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-2 self-start rounded-md px-4 py-2 text-sm font-semibold"
+					className="flex items-center gap-2 self-start rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
 				>
 					<Icon icon={BlocksIcon} />
 					Integrations
@@ -65,7 +65,7 @@ export function Page() {
 					href="https://github.com/scouting-commons/scouting411"
 					rel="noopener noreferrer"
 					target="_blank"
-					className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-2 self-start rounded-md px-4 py-2 text-sm font-semibold"
+					className="flex items-center gap-2 self-start rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
 				>
 					<Icon icon={GitBranchIcon} />
 					GitHub Repo

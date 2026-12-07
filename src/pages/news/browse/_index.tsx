@@ -1,17 +1,19 @@
-import { CardFeed } from "@/components/react/cardFeed";
-import { PostComponent } from "@/components/react/post";
+import { safe } from "@orpc/client";
+import { useState, useEffect, useRef } from "react";
+
 import type { QueryInput } from "@/lib/news/query/types";
+import type { PaginatedResults } from "@/lib/news/query/types";
+import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
+import { FilterSidebar } from "@/pages/news/browse/_filterSidebar";
+import { rpc } from "@/rpc/client";
+
 import {
 	SecondarySidebar,
 	SecondarySidebarTrigger,
 } from "@/components/layout/sidebar/secondarySidebar";
-import { useState, useEffect, useRef } from "react";
-import { safe } from "@orpc/client";
-import { rpc } from "@/rpc/client";
-import { FilterSidebar } from "@/pages/news/browse/_filterSidebar";
+import { CardFeed } from "@/components/react/cardFeed";
 import { PaginationControl } from "@/components/react/paginate";
-import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
-import type { PaginatedResults } from "@/lib/news/query/types";
+import { PostComponent } from "@/components/react/post";
 
 export function Page({ initialQuery }: { initialQuery: QueryInput }) {
 	const [query, setQuery] = useState(initialQuery);
@@ -63,7 +65,7 @@ export function Page({ initialQuery }: { initialQuery: QueryInput }) {
 		>
 			<div className="flex flex-1 flex-col gap-5 p-8">
 				<div className="flex items-center justify-between gap-4">
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{results &&
 							`${Intl.NumberFormat("en-us").format(results.pagination.totalItems)} results`}
 					</p>
@@ -73,7 +75,7 @@ export function Page({ initialQuery }: { initialQuery: QueryInput }) {
 				{results?.posts.length === 0 && (
 					<div className="flex flex-col items-center gap-4 p-8">
 						<div className="text-xl">No posts found matching your search.</div>
-						<div className="text-muted-foreground text-sm">
+						<div className="text-sm text-muted-foreground">
 							Try adjusting your filters or searching for a different keyword.
 						</div>
 					</div>

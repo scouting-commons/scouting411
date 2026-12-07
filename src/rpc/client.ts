@@ -1,6 +1,7 @@
-import type { RouterClient } from "@orpc/server";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
+import type { RouterClient } from "@orpc/server";
+
 import type { router } from "@/rpc/router";
 
 if (import.meta.env.SSR) {

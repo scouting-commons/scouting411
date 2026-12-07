@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { requirementSchema } from "@/lib/advancement/requirements";
 
 export type MeritBadge = z.infer<typeof meritBadgeSchema>;

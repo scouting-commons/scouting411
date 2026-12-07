@@ -1,3 +1,27 @@
+import { useStore } from "@nanostores/react";
+import { useHotkey } from "@tanstack/react-hotkeys";
+import { atom } from "nanostores";
+import {
+	Fragment,
+	type ReactNode,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
+
+import { searchItems } from "@/lib/search/search";
+import type { SearchItem } from "@/lib/search/types";
+import { rpc } from "@/rpc/client";
+import { useIsMobile } from "@/util/hooks/use-mobile";
+
+import { useTheme } from "@/components/react/darkModeControl";
+import { Icon } from "@/components/react/icon";
+import {
+	searchItemMedia,
+	searchItemTypes,
+} from "@/components/react/searchItem";
+import { Button } from "@/components/ui/button";
 import {
 	Command,
 	CommandDialog,
@@ -8,32 +32,9 @@ import {
 	CommandSeparator,
 	CommandShortcut,
 } from "@/components/ui/command";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { SearchIcon, SunMoonIcon, ZapIcon } from "lucide-react";
-
-import { atom } from "nanostores";
-import { useStore } from "@nanostores/react";
-import { useHotkey } from "@tanstack/react-hotkeys";
-import { useIsMobile } from "@/util/hooks/use-mobile";
-import {
-	Fragment,
-	type ReactNode,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
-import { useTheme } from "@/components/react/darkModeControl";
-import { searchItems } from "@/lib/search/search";
-import type { SearchItem } from "@/lib/search/types";
-import {
-	searchItemMedia,
-	searchItemTypes,
-} from "@/components/react/searchItem";
-import { rpc } from "@/rpc/client";
-import { Icon } from "@/components/react/icon";
 
 /** global store for whether the command palette is open */
 const $commandPaletteOpen = atom(false);
@@ -90,7 +91,7 @@ export function CommandPaletteTrigger() {
 			className="justify-between gap-2 pr-1.5 pl-[calc(--spacing(2.5)-1px)] font-normal"
 		>
 			<span className="flex items-center gap-2">
-				<Icon icon={ZapIcon} className="text-muted-foreground size-4" />
+				<Icon icon={ZapIcon} className="size-4 text-muted-foreground" />
 				<span className="text-muted-foreground">Launch...</span>
 			</span>
 			<KbdGroup className="inline-flex">
@@ -239,7 +240,7 @@ function CommandPaletteContent() {
 									url: `/search?${new URLSearchParams({ q: search.trim() })}`,
 								})}
 							>
-								<span className="text-muted-foreground flex size-5 shrink-0 items-center justify-center">
+								<span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
 									<Icon icon={SearchIcon} />
 								</span>
 								See all results for “{search.trim()}”
@@ -299,7 +300,7 @@ function PaletteItem({
 			{entry.icon ?? (
 				// same footprint as the size-5 images, so names line up across types
 				<span
-					className="text-muted-foreground flex size-5 shrink-0 items-center justify-center"
+					className="flex size-5 shrink-0 items-center justify-center text-muted-foreground"
 					style={{ color: entry.color }}
 				>
 					{section.icon}

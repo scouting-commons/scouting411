@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { tagSlugSchema } from "@/lib/tags/types";
+
 import { resourceTypeSlugSchema } from "@/lib/resources/resourceTypes";
+import { tagSlugSchema } from "@/lib/tags/types";
 
 export type Resource = z.infer<typeof resourceSchema>;
 export const resourceSchema = z.object({

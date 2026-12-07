@@ -1,16 +1,16 @@
+import { listAdventures } from "@/lib/advancement/adventures/query";
+import { adventurePath } from "@/lib/advancement/adventures/types";
+import { listAwards } from "@/lib/advancement/awards/query";
+import { awardPath } from "@/lib/advancement/awards/types";
+import { listMeritBadges } from "@/lib/advancement/meritBadges/query";
+import { meritBadgePath } from "@/lib/advancement/meritBadges/types";
+import { listRanks } from "@/lib/advancement/ranks/query";
+import { rankPath } from "@/lib/advancement/ranks/types";
 import { feeds } from "@/lib/news/feeds/feed";
 import { queryResources } from "@/lib/resources/query";
 import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
-import { getTagBySlug, tags } from "@/lib/tags/tag";
-import { listRanks } from "@/lib/advancement/ranks/query";
-import { listMeritBadges } from "@/lib/advancement/meritBadges/query";
-import { listAdventures } from "@/lib/advancement/adventures/query";
-import { listAwards } from "@/lib/advancement/awards/query";
-import { rankPath } from "@/lib/advancement/ranks/types";
-import { meritBadgePath } from "@/lib/advancement/meritBadges/types";
-import { adventurePath } from "@/lib/advancement/adventures/types";
-import { awardPath } from "@/lib/advancement/awards/types";
 import type { SearchItem } from "@/lib/search/types";
+import { getTagBySlug, tags } from "@/lib/tags/tag";
 
 /*
  * server only: the advancement sources read redis. browser code gets these items over

@@ -1,11 +1,11 @@
 import { scoutingClient } from "@/infra/scoutingApi";
-import { plainText, slugify } from "@/lib/advancement/upstream";
 import {
 	orderRequirements,
 	parseRequirement,
 	sanitizeRequirementHtml,
 } from "@/lib/advancement/parseRequirements";
 import type { Rank, RankDetail } from "@/lib/advancement/ranks/types";
+import { plainText, slugify } from "@/lib/advancement/upstream";
 
 /** a rank, and the upstream ids of the requirement versions it has in use */
 type UpstreamRank = { rank: Rank; versionIds: string[] };

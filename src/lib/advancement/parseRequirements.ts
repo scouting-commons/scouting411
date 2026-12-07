@@ -1,5 +1,6 @@
-import type { Requirement } from "@/lib/advancement/requirements";
 import sanitizeHtml from "sanitize-html";
+
+import type { Requirement } from "@/lib/advancement/requirements";
 
 /**
  * the requirement fields every advancement type's requirements endpoint

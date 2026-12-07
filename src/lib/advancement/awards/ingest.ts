@@ -1,8 +1,8 @@
+import { writeAwardDetail, writeAwards } from "@/lib/advancement/awards/cache";
 import {
 	fetchAwardDetail,
 	fetchAwards,
 } from "@/lib/advancement/awards/upstream";
-import { writeAwardDetail, writeAwards } from "@/lib/advancement/awards/cache";
 import { arrayHasDupes } from "@/util/arrayDupeCheck";
 import { sleep } from "@/util/sleep";
 import { tryCatch } from "@/util/tryCatch";

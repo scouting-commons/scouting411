@@ -1,11 +1,11 @@
 import {
-	fetchMeritBadgeDetail,
-	fetchMeritBadges,
-} from "@/lib/advancement/meritBadges/upstream";
-import {
 	writeMeritBadgeDetail,
 	writeMeritBadges,
 } from "@/lib/advancement/meritBadges/cache";
+import {
+	fetchMeritBadgeDetail,
+	fetchMeritBadges,
+} from "@/lib/advancement/meritBadges/upstream";
 import { arrayHasDupes } from "@/util/arrayDupeCheck";
 import { sleep } from "@/util/sleep";
 import { tryCatch } from "@/util/tryCatch";

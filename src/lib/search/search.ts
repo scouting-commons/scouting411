@@ -1,4 +1,5 @@
 import { defaultFilter } from "cmdk";
+
 import type { SearchItem } from "@/lib/search/types";
 
 /**

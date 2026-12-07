@@ -1,11 +1,12 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
 import { feeds } from "@/lib/news/feeds/feed";
+
+import Layout from "@/components/layout/Layout.astro";
 ---
 
 <Layout title="News Sources">
 	<div class="flex w-full max-w-6xl flex-col gap-6 p-8">
-		<p class="text-muted-foreground text-sm">
+		<p class="text-sm text-muted-foreground">
 			{feeds.length} official sources, checked for new posts once a day.
 		</p>
 
@@ -14,19 +15,19 @@ import { feeds } from "@/lib/news/feeds/feed";
 				<li>
 					<a
 						href={feed.links.overview}
-						class="group hover:bg-muted/40 flex h-full gap-4 rounded-lg border p-4"
+						class="group flex h-full gap-4 rounded-lg border p-4 hover:bg-muted/40"
 					>
 						<img
 							src={feed.coverImageSrc}
 							alt=""
 							loading="lazy"
-							class="bg-card size-14 shrink-0 rounded-md border object-contain p-1.5"
+							class="size-14 shrink-0 rounded-md border bg-card object-contain p-1.5"
 						/>
 						<div class="flex min-w-0 flex-col gap-1">
-							<span class="text-primary font-serif leading-snug font-bold group-hover:underline">
+							<span class="font-serif leading-snug font-bold text-primary group-hover:underline">
 								{feed.name}
 							</span>
-							<p class="text-muted-foreground line-clamp-3 text-sm">
+							<p class="line-clamp-3 text-sm text-muted-foreground">
 								{feed.description}
 							</p>
 						</div>

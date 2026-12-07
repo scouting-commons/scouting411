@@ -1,10 +1,12 @@
-import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
+import { z } from "zod";
+
 import {
 	extractAudioUrl,
 	stripPodcastChrome,
 } from "@/lib/news/ingest/adapters/podcast-archive/extractors";
+import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
+
 import data from "./data.json";
-import { z } from "zod";
 
 type PodcastArchiveAdapterOpts = {
 	categoryId: number;

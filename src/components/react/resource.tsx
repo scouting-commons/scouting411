@@ -1,19 +1,20 @@
-import type { Resource } from "@/lib/resources/types";
-import { TagBadges } from "@/components/react/tagBadges";
 import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
+import type { Resource } from "@/lib/resources/types";
+
+import { TagBadges } from "@/components/react/tagBadges";
 
 export function Resource({ resource }: { resource: Resource }) {
 	return (
 		<div className="flex flex-col justify-between gap-3 rounded-lg border p-6 md:flex-row">
 			<div className="flex flex-col gap-3">
-				<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+				<p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
 					{getResourceTypeBySlug(resource.type).name}
 				</p>
 				<a
 					href={resource.url}
 					rel="noopener noreferrer"
 					target="_blank"
-					className="text-primary font-serif text-xl font-bold hover:underline"
+					className="font-serif text-xl font-bold text-primary hover:underline"
 				>
 					{resource.title}
 				</a>

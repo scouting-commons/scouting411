@@ -1,6 +1,7 @@
 import { stringify, parse } from "qs";
-import { type QueryInput, queryInputSchema } from "@/lib/news/query/types";
+
 import { feedSlugs } from "@/lib/news/feeds/types";
+import { type QueryInput, queryInputSchema } from "@/lib/news/query/types";
 
 export const queryPostsUrlParams = {
 	encode,

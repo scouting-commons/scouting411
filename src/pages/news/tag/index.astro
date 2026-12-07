@@ -1,11 +1,13 @@
 ---
 import { z } from "zod";
-import Layout from "@/components/layout/Layout.astro";
-import { buttonVariants } from "@/components/ui/button";
+
 import { feeds } from "@/lib/news/feeds/feed";
 import { getUntaggedPosts, setPostTags } from "@/lib/news/ingest/store";
 import { tags } from "@/lib/tags/tag";
 import { tagSlugSchema } from "@/lib/tags/types";
+
+import Layout from "@/components/layout/Layout.astro";
+import { buttonVariants } from "@/components/ui/button";
 
 export const prerender = false;
 
@@ -32,14 +34,14 @@ const numberFormat = Intl.NumberFormat();
 
 <Layout title="Tag Posts">
 	<div class="mx-auto flex w-full max-w-3xl flex-col gap-6 p-8">
-		<p class="text-muted-foreground text-sm">
+		<p class="text-sm text-muted-foreground">
 			{numberFormat.format(total)} untagged posts. Saving with nothing checked
 			marks a post as having no tags.
 		</p>
 		{posts.map((post) => (
 			<form method="post" class="flex flex-col gap-3 rounded-lg border p-4">
 				<input type="hidden" name="id" value={post.id} />
-				<div class="text-muted-foreground flex justify-between gap-2 text-xs">
+				<div class="flex justify-between gap-2 text-xs text-muted-foreground">
 					<span>{feedNames.get(post.feedSlug)}</span>
 					<span>{post.publishedAt.toISOString().slice(0, 10)}</span>
 				</div>
@@ -54,7 +56,7 @@ const numberFormat = Intl.NumberFormat();
 				{post.description && <p class="text-sm">{post.description}</p>}
 				<div class="flex flex-wrap gap-2">
 					{tags.map((tag) => (
-						<label class="has-checked:bg-primary has-checked:text-primary-foreground cursor-pointer rounded-full border px-3 py-1 text-sm select-none">
+						<label class="cursor-pointer rounded-full border px-3 py-1 text-sm select-none has-checked:bg-primary has-checked:text-primary-foreground">
 							<input
 								type="checkbox"
 								name="tags"

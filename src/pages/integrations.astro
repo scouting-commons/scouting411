@@ -1,8 +1,8 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-
 import { feeds } from "@/lib/news/feeds/feed";
 
+import Layout from "@/components/layout/Layout.astro";
+import { Icon } from "@/components/react/icon";
 import {
 	ChevronDownIcon,
 	ArrowRightIcon,
@@ -12,7 +12,6 @@ import {
 	BotIcon,
 	CodeXmlIcon,
 } from "lucide-react";
-import { Icon } from "@/components/react/icon";
 
 // the server itself is served by `src/pages/mcp.ts`
 const mcpUrl = new URL("/mcp", Astro.site).href;
@@ -89,13 +88,13 @@ const clients = [
 						<Icon icon={SearchIcon} className="text-muted-foreground" />
 						Search engine
 					</h2>
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						Search Scouting411 from your browser's address bar.
 					</p>
 				</div>
 				<Icon
 					icon={ChevronDownIcon}
-					className="text-muted-foreground size-5 transition-transform group-open:rotate-180"
+					className="size-5 text-muted-foreground transition-transform group-open:rotate-180"
 				/>
 			</summary>
 			<div class="flex flex-col gap-3 border-t p-5">
@@ -103,7 +102,7 @@ const clients = [
 					Add Scouting411 as a search engine: in Chrome, type scouting411.org
 					and press Tab; in Firefox, use the address bar menu. Start a search
 					with{" "}
-					<code class="bg-muted rounded px-1.5 py-0.5 font-mono text-xs">
+					<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
 						!
 					</code>{" "}
 					to jump straight to the top result.
@@ -122,13 +121,13 @@ const clients = [
 						<Icon icon={RssIcon} className="text-muted-foreground" />
 						RSS feeds
 					</h2>
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						Follow every official source in any feed reader.
 					</p>
 				</div>
 				<Icon
 					icon={ChevronDownIcon}
-					className="text-muted-foreground size-5 transition-transform group-open:rotate-180"
+					className="size-5 text-muted-foreground transition-transform group-open:rotate-180"
 				/>
 			</summary>
 			<div class="flex flex-col gap-6 border-t p-5">
@@ -141,7 +140,7 @@ const clients = [
 						href="https://aboutfeeds.com/"
 						rel="noopener noreferrer"
 						target="_blank"
-						class="text-primary wrap-anywhere hyphens-auto hover:underline"
+						class="wrap-anywhere hyphens-auto text-primary hover:underline"
 					>
 						aboutfeeds.com
 					</a>
@@ -149,7 +148,7 @@ const clients = [
 				</p>
 
 				<div class="rounded-lg border p-4">
-					<div class="text-muted-foreground mb-2 text-xs font-medium uppercase">
+					<div class="mb-2 text-xs font-medium text-muted-foreground uppercase">
 						Caveats
 					</div>
 					<ul class="flex flex-col gap-1.5 text-sm">
@@ -167,10 +166,10 @@ const clients = [
 					</ul>
 				</div>
 
-				<div class="border-primary/30 bg-primary/5 flex flex-col items-start gap-2 rounded-lg border p-4 px-5 sm:flex-row sm:items-center sm:justify-between">
+				<div class="flex flex-col items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 p-4 px-5 sm:flex-row sm:items-center sm:justify-between">
 					<div>
 						<div class="mb-2 font-serif font-bold">Import All Feeds</div>
-						<p class="text-muted-foreground text-sm">
+						<p class="text-sm text-muted-foreground">
 							Add every Scouting411 feed to your reader at once via OPML.
 						</p>
 					</div>
@@ -178,7 +177,7 @@ const clients = [
 						href="/feeds/all/opml"
 						rel="noopener noreferrer"
 						target="_blank"
-						class="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap"
+						class="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground hover:bg-primary/90"
 					>
 						Open OPML
 						<Icon icon={SquareArrowOutUpRightIcon} />
@@ -195,10 +194,10 @@ const clients = [
 						</thead>
 						<tbody>
 							{feeds.map((feed) => (
-								<tr class="hover:bg-muted border-b last:border-0">
+								<tr class="border-b last:border-0 hover:bg-muted">
 									<td class="px-4 py-3">
 										<a
-											class="text-primary font-medium wrap-anywhere hyphens-auto hover:underline"
+											class="font-medium wrap-anywhere hyphens-auto text-primary hover:underline"
 											href={feed.links.overview}
 										>
 											{feed.name}
@@ -210,7 +209,7 @@ const clients = [
 												href={feed.links.rss}
 												rel="noopener noreferrer"
 												target="_blank"
-												class="hover:border-primary hover:text-primary rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
+												class="rounded-md border px-2.5 py-1 text-xs font-medium transition-colors hover:border-primary hover:text-primary"
 											>
 												RSS
 											</a>
@@ -218,7 +217,7 @@ const clients = [
 												href={feed.links.atom}
 												rel="noopener noreferrer"
 												target="_blank"
-												class="hover:border-primary hover:text-primary rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
+												class="rounded-md border px-2.5 py-1 text-xs font-medium transition-colors hover:border-primary hover:text-primary"
 											>
 												Atom
 											</a>
@@ -243,13 +242,13 @@ const clients = [
 						<Icon icon={BotIcon} className="text-muted-foreground" />
 						MCP server
 					</h2>
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						Connect an AI assistant to first-party Scouting data.
 					</p>
 				</div>
 				<Icon
 					icon={ChevronDownIcon}
-					className="text-muted-foreground size-5 transition-transform group-open:rotate-180"
+					className="size-5 text-muted-foreground transition-transform group-open:rotate-180"
 				/>
 			</summary>
 			<div class="flex flex-col gap-8 border-t p-5">
@@ -263,12 +262,12 @@ const clients = [
 						refreshed daily.
 					</p>
 
-					<div class="border-primary/30 bg-primary/5 flex flex-col gap-2 rounded-lg border p-4 px-5">
+					<div class="flex flex-col gap-2 rounded-lg border border-primary/30 bg-primary/5 p-4 px-5">
 						<div class="font-serif font-bold">Server URL</div>
-						<code class="bg-background w-fit rounded border px-2 py-1 font-mono text-sm wrap-anywhere select-all">
+						<code class="w-fit rounded border bg-background px-2 py-1 font-mono text-sm wrap-anywhere select-all">
 							{mcpUrl}
 						</code>
-						<p class="text-muted-foreground text-sm">
+						<p class="text-sm text-muted-foreground">
 							A remote MCP server over Streamable HTTP. Add it to any client
 							that supports remote servers.
 						</p>
@@ -279,15 +278,15 @@ const clients = [
 					<h3 class="font-serif text-lg font-bold">What it can do</h3>
 					<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 						{capabilities.map((capability) => (
-							<li class="bg-card flex flex-col gap-1 rounded-lg border p-4">
+							<li class="flex flex-col gap-1 rounded-lg border bg-card p-4">
 								<span class="font-serif font-bold">{capability.title}</span>
-								<span class="text-muted-foreground text-sm">
+								<span class="text-sm text-muted-foreground">
 									{capability.description}
 								</span>
 							</li>
 						))}
 					</ul>
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						It covers national, first-party material only: not council or unit
 						content, third-party commentary, or retail.
 					</p>
@@ -300,13 +299,13 @@ const clients = [
 							<div class="flex flex-col gap-2">
 								<h4 class="font-semibold">{client.name}</h4>
 								{client.steps && <p class="text-sm">{client.steps}</p>}
-								{client.code && <pre class="bg-muted overflow-x-auto rounded-md p-3 font-mono text-xs">
+								{client.code && <pre class="overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">
 										<code>{client.code}</code>
 									</pre>}
 							</div>
 						))}
 					</div>
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						Client menus change often; if these steps are out of date, check
 						your client's documentation for adding a remote MCP server.
 					</p>
@@ -346,13 +345,13 @@ const clients = [
 						<Icon icon={CodeXmlIcon} className="text-muted-foreground" />
 						REST API
 					</h2>
-					<p class="text-muted-foreground text-sm">
+					<p class="text-sm text-muted-foreground">
 						Build on the same data in your own code.
 					</p>
 				</div>
 				<Icon
 					icon={ChevronDownIcon}
-					className="text-muted-foreground size-5 transition-transform group-open:rotate-180"
+					className="size-5 text-muted-foreground transition-transform group-open:rotate-180"
 				/>
 			</summary>
 			<div class="flex flex-col gap-3 border-t p-5">
@@ -362,7 +361,7 @@ const clients = [
 				</p>
 				<a
 					href="/developers"
-					class="text-primary w-fit text-sm font-medium hover:underline"
+					class="w-fit text-sm font-medium text-primary hover:underline"
 				>
 					Developer docs <Icon icon={ArrowRightIcon} />
 				</a>

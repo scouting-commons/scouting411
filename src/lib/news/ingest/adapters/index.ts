@@ -1,11 +1,11 @@
 import type { AdapterConfig } from "@/lib/news/feeds/types";
-import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
-import { wordpressAdapter } from "@/lib/news/ingest/adapters/wordpress";
-import { rssAdapter } from "@/lib/news/ingest/adapters/rss";
-import { podcastArchiveAdapter } from "@/lib/news/ingest/adapters/podcast-archive";
-import { statuspageAdapter } from "@/lib/news/ingest/adapters/statuspage";
-import { oaNewsAdapter } from "@/lib/news/ingest/adapters/oaNews";
 import { myScoutingAnnouncementsAdapter } from "@/lib/news/ingest/adapters/myScoutingAnnouncements";
+import { oaNewsAdapter } from "@/lib/news/ingest/adapters/oaNews";
+import { podcastArchiveAdapter } from "@/lib/news/ingest/adapters/podcast-archive";
+import { rssAdapter } from "@/lib/news/ingest/adapters/rss";
+import { statuspageAdapter } from "@/lib/news/ingest/adapters/statuspage";
+import { wordpressAdapter } from "@/lib/news/ingest/adapters/wordpress";
+import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
 
 /** every adapter, keyed by the `type` a feed config names it with. server only */
 export const adapters = {

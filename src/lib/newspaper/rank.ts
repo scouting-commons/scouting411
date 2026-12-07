@@ -1,4 +1,5 @@
 import { score } from "@typesafe-ai/sdk";
+
 import { jev } from "@/infra/jev";
 import type { Post } from "@/lib/news/post";
 

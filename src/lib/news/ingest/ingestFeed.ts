@@ -1,8 +1,8 @@
 import type { FeedConfigEntry } from "@/lib/news/feeds/types";
-import type { PostData } from "@/lib/news/ingest/types";
-import { normalizePostData } from "@/lib/news/ingest/normalize";
 import { runAdapter } from "@/lib/news/ingest/adapters";
+import { normalizePostData } from "@/lib/news/ingest/normalize";
 import { getStoredUrls, insertPosts } from "@/lib/news/ingest/store";
+import type { PostData } from "@/lib/news/ingest/types";
 
 /**
  * fetch one feed's pages until one holds a post already stored, then store the

@@ -1,4 +1,5 @@
 import type { OpenAPIV3_2 } from "@orpc/openapi";
+
 import { feedSlugs } from "@/lib/news/feeds/types";
 
 /**

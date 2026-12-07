@@ -1,12 +1,13 @@
-import { ArrowRightIcon, SearchIcon } from "lucide-react";
+import { cn } from "@/util/cn";
+
+import { Icon } from "@/components/react/icon";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupButton,
 	InputGroupInput,
 } from "@/components/ui/input-group";
-import { cn } from "@/util/cn";
-import { Icon } from "@/components/react/icon";
+import { ArrowRightIcon, SearchIcon } from "lucide-react";
 
 /** a plain get form to the search page, so it works without javascript */
 export function SearchForm({

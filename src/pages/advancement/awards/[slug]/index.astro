@@ -1,12 +1,14 @@
 ---
-import Layout from "@/components/layout/Layout.astro";
-import Requirements from "@/components/advancement/Requirements.astro";
+import { safe } from "@orpc/client";
+
 import { placeholderImage } from "@/lib/advancement/awards/types";
 import { slugify } from "@/lib/advancement/upstream";
 import { rpc } from "@/rpc/client";
-import { safe } from "@orpc/client";
-import { ArrowLeftIcon } from "lucide-react";
+
+import Requirements from "@/components/advancement/Requirements.astro";
+import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
+import { ArrowLeftIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -31,7 +33,7 @@ const versionEffective = award.versionEffective
 	<div class="mx-auto flex w-full max-w-4xl flex-col gap-8 p-8">
 		<a
 			href={`/advancement/awards#${slugify(award.program)}`}
-			class="text-primary flex items-center gap-2 self-start text-sm font-medium hover:underline"
+			class="flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
 		>
 			<Icon icon={ArrowLeftIcon} />
 			All awards
@@ -50,12 +52,12 @@ const versionEffective = award.versionEffective
 				<h1 class="font-serif text-3xl font-bold wrap-anywhere hyphens-auto">
 					{award.name}
 				</h1>
-				<div class="text-muted-foreground text-sm">
+				<div class="text-sm text-muted-foreground">
 					{award.program === "All" ? "All programs" : award.program}
 					{award.adult && " · Adult award"}
 				</div>
 				{award.version && (
-					<div class="text-muted-foreground text-sm">
+					<div class="text-sm text-muted-foreground">
 						{versionEffective
 							? `${award.version} requirements, effective ${versionEffective}`
 							: `${award.version} requirements`}
@@ -67,7 +69,7 @@ const versionEffective = award.versionEffective
 		{award.requirements.length > 0 ? (
 			<Requirements requirements={award.requirements} />
 		) : (
-			<div class="text-muted-foreground rounded-lg border p-6 text-sm">
+			<div class="rounded-lg border p-6 text-sm text-muted-foreground">
 				Scouting America doesn't list requirements for this award.
 			</div>
 		)}

@@ -1,8 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { safe } from "@orpc/client";
 import { z } from "zod";
-import { rpc } from "@/rpc/client";
+
 import { meritBadgeSlugSchema } from "@/lib/advancement/meritBadges/types";
+import { rpc } from "@/rpc/client";
 
 export function listMeritBadgesTool(server: McpServer) {
 	server.registerTool(

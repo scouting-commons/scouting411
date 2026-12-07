@@ -1,14 +1,14 @@
 import { scoutingClient } from "@/infra/scoutingApi";
-import { plainText, slugify } from "@/lib/advancement/upstream";
-import {
-	orderRequirements,
-	parseRequirement,
-} from "@/lib/advancement/parseRequirements";
 import { fetchMeritBadgePages } from "@/lib/advancement/meritBadges/scoutingOrg";
 import type {
 	MeritBadge,
 	MeritBadgeDetail,
 } from "@/lib/advancement/meritBadges/types";
+import {
+	orderRequirements,
+	parseRequirement,
+} from "@/lib/advancement/parseRequirements";
+import { plainText, slugify } from "@/lib/advancement/upstream";
 
 /** fetch the list of all merit badges */
 export async function fetchMeritBadges(): Promise<MeritBadge[]> {

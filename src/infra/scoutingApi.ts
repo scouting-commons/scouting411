@@ -1,6 +1,6 @@
+import { MY_SCOUTING_USERNAME, MY_SCOUTING_PASSWORD } from "astro:env/server";
 import { createScoutingClient } from "scouting-api";
 import { createSdk as createAuthSdk } from "scouting-api/auth.scouting.org";
-import { MY_SCOUTING_USERNAME, MY_SCOUTING_PASSWORD } from "astro:env/server";
 
 const { data, error } = await createAuthSdk().authentication.authenticate({
 	username: MY_SCOUTING_USERNAME,

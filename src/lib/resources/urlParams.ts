@@ -1,10 +1,11 @@
 import { stringify, parse } from "qs";
+
+import { resourceTypeSlugSchema } from "@/lib/resources/resourceTypes";
 import {
 	type QueryResourcesInput,
 	queryResourcesInputSchema,
 } from "@/lib/resources/types";
 import { tagSlugSchema } from "@/lib/tags/types";
-import { resourceTypeSlugSchema } from "@/lib/resources/resourceTypes";
 
 export const queryResourcesUrlParams = {
 	encode,

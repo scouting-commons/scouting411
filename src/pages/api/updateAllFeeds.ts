@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
-import { ingestAllFeeds } from "@/lib/news/ingest/ingestAllFeeds";
 import { CRON_SECRET } from "astro:env/server";
+
 import { sendDevDebugEmail } from "@/infra/email/templates/devDebug";
+import { ingestAllFeeds } from "@/lib/news/ingest/ingestAllFeeds";
 
 export const prerender = false;
 
