@@ -31,12 +31,13 @@ const { count, newest, oldest } = feedMetrics.find(
 	(entry) => entry.feed.slug === slug,
 )!.metrics.posts;
 
-const formatDate = (date: Date) =>
-	date.toLocaleDateString("en-US", {
+function formatDate(date: Date) {
+	return date.toLocaleDateString("en-US", {
 		year: "numeric",
 		month: "short",
 		day: "numeric",
 	});
+}
 
 const details = [
 	`${Intl.NumberFormat().format(count)} posts`,

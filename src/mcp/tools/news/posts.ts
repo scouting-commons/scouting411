@@ -3,7 +3,7 @@ import type { McpServer } from "@modelcontextprotocol/server";
 import { queryInputSchema } from "@/lib/news/query/types";
 import { rpc } from "@/rpc/client";
 
-export const queryPostsTool = (server: McpServer) => {
+export function queryPostsTool(server: McpServer) {
 	server.registerTool(
 		"query_posts",
 		{
@@ -28,4 +28,4 @@ export const queryPostsTool = (server: McpServer) => {
 			};
 		},
 	);
-};
+}

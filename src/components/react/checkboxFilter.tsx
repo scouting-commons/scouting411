@@ -17,7 +17,9 @@ export function CheckboxFilter<Slug extends string>({
 	selected: Slug[];
 	setSelected: (next: Slug[] | undefined) => void;
 }) {
-	const set = (next: Slug[]) => setSelected(next.length ? next : undefined);
+	function set(next: Slug[]) {
+		setSelected(next.length ? next : undefined);
+	}
 
 	return (
 		<FilterSidebarItem

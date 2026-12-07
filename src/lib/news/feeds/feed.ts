@@ -6,7 +6,7 @@ import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
 /** the list of all feeds, hydrated and alphabetized */
 export const feeds = feedConfigs
 	.map(hydrateFeed)
-	.sort((a, b) => a.name.localeCompare(b.name));
+	.toSorted((a, b) => a.name.localeCompare(b.name));
 
 /** create a hydrated feed object from a config */
 function hydrateFeed(opts: FeedConfigEntry): Feed {

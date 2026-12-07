@@ -11,7 +11,9 @@ export const prerender = false;
 
 const { feeds: feedRows, totals } = await getFeedMetrics();
 
-const formatDate = (date: Date | undefined) => date?.toISOString().slice(0, 10);
+function formatDate(date: Date | undefined) {
+	return date?.toISOString().slice(0, 10);
+}
 
 const numberFormat = Intl.NumberFormat();
 ---

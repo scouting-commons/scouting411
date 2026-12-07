@@ -4,7 +4,7 @@ import Head from "@/components/layout/Head.astro";
 ---
 
 <script is:inline>
-	const getThemePreference = () => {
+	function getThemePreference() {
 		// if there is a saved preference, and it isn't "system", return the saved preference
 		const savedTheme = localStorage.getItem("theme");
 		if (savedTheme && savedTheme !== "system") {
@@ -15,15 +15,15 @@ import Head from "@/components/layout/Head.astro";
 		return window.matchMedia("(prefers-color-scheme: dark)").matches
 			? "dark"
 			: "light";
-	};
+	}
 
-	const applyTheme = () => {
+	function applyTheme() {
 		const theme = getThemePreference();
 
 		const isDark = theme === "dark";
 
 		document.documentElement.classList[isDark ? "add" : "remove"]("dark");
-	};
+	}
 
 	applyTheme();
 

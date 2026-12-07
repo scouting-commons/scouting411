@@ -43,12 +43,15 @@ export async function ingestRanks() {
 		upstreamRanks.map(async (upstreamRank, i) => {
 			await sleep(requestInterval * i);
 
-			const { data: detail, error } = await tryCatch(
+			const { data: detail, error: detailError } = await tryCatch(
 				fetchRankDetail(upstreamRank),
 			);
 
-			if (error) {
-				errors.push({ rank: upstreamRank.rank.slug, reason: String(error) });
+			if (detailError) {
+				errors.push({
+					rank: upstreamRank.rank.slug,
+					reason: String(detailError),
+				});
 				return;
 			}
 

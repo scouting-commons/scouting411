@@ -19,6 +19,8 @@ export async function tryCatch<T, E = Error>(
 		const data = await promise;
 		return { data, error: null };
 	} catch (error) {
+		// the caller names the error type it expects
+		// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 		return { data: null, error: error as E };
 	}
 }

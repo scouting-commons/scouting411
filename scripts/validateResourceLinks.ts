@@ -1,5 +1,5 @@
 import normalize from "normalize-url";
-import z from "zod";
+import { z } from "zod";
 
 import { resources } from "@/lib/resources/config";
 import { arrayHasDupes } from "@/util/arrayDupeCheck";

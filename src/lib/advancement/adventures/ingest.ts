@@ -47,12 +47,12 @@ export async function ingestAdventures() {
 		adventures.map(async (adventure, i) => {
 			await sleep(requestInterval * i);
 
-			const { data: detail, error } = await tryCatch(
+			const { data: detail, error: detailError } = await tryCatch(
 				fetchAdventureDetail(adventure),
 			);
 
-			if (error) {
-				errors.push({ adventure: adventure.slug, reason: String(error) });
+			if (detailError) {
+				errors.push({ adventure: adventure.slug, reason: String(detailError) });
 				return;
 			}
 

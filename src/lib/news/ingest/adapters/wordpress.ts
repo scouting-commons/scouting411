@@ -28,10 +28,13 @@ const requestInterval = 500;
 /** the api sorts newest first by default */
 export const wordpressAdapter: FeedAdapter<WordpressAdapterOpts> =
 	async function* (opts) {
+		// pages are fetched in order so ingest can stop at the first one it already has
 		for (let page = 1; ; page++) {
+			// oxlint-disable-next-line no-await-in-loop
 			const { posts, totalPages } = await fetchPage(page, opts);
 			yield posts;
 			if (page >= totalPages) return;
+			// oxlint-disable-next-line no-await-in-loop
 			await sleep(requestInterval);
 		}
 	};
@@ -92,6 +95,8 @@ async function fetchPage(
 		// object rather than media - so the whole lookup has to be optional, not
 		// just the array index. that would recover 77 of 83.
 		thumbnail:
+			// a blank og image url falls through to jetpack's
+			// oxlint-disable-next-line typescript/prefer-nullish-coalescing
 			post.yoast_head_json?.og_image?.[0]?.url ||
 			post.jetpack_featured_media_url,
 	}));

@@ -20,7 +20,7 @@ const minScore = 0.4;
  * types ranked after every other match, whatever their score. awards are numerous and
  * mostly obscure, so they'd otherwise crowd out ranks and merit badges
  */
-const demotedTypes: SearchItem["type"][] = ["award"];
+const demotedTypes = new Set<SearchItem["type"]>(["award"]);
 
 /** the fields `searchItems` scores. anything carrying them can be searched */
 type Searchable = Pick<SearchItem, "name" | "keywords" | "description"> & {
@@ -43,8 +43,8 @@ export function searchItems<T extends Searchable>(
 	const results = items
 		.map((item) => ({ ...item, score: scoreItem(item, search) }))
 		.filter((result) => result.score >= minScore)
-		// sort is stable, so equal scores stay in registry order
-		.sort(
+		// toSorted is stable, so equal scores stay in registry order
+		.toSorted(
 			(a, b) =>
 				Number(isDemoted(a)) - Number(isDemoted(b)) || b.score - a.score,
 		);
@@ -53,7 +53,7 @@ export function searchItems<T extends Searchable>(
 }
 
 function isDemoted(item: Searchable) {
-	return item.type !== undefined && demotedTypes.includes(item.type);
+	return item.type !== undefined && demotedTypes.has(item.type);
 }
 
 /** score one item using cmdk's fuzzy scorer */

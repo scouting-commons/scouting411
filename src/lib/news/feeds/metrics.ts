@@ -77,31 +77,37 @@ const noPosts: MetricCounts = {
  * undefined
  */
 function buildMetrics(counts: MetricCounts): FeedMetrics {
-	const { posts, descriptions, contents, thumbnails, uniqueThumbnails } =
-		counts;
+	const {
+		posts: postCount,
+		descriptions,
+		contents,
+		thumbnails,
+		uniqueThumbnails,
+	} = counts;
 
 	return {
 		posts: {
-			count: posts,
+			count: postCount,
 			newest: counts.newestPost ?? undefined,
 			oldest: counts.oldestPost ?? undefined,
 		},
 
 		description: {
 			count: descriptions,
-			coverage: posts === 0 ? undefined : descriptions / posts,
+			coverage: postCount === 0 ? undefined : descriptions / postCount,
 		},
 
 		content: {
 			count: contents,
-			coverage: posts === 0 ? undefined : contents / posts,
+			coverage: postCount === 0 ? undefined : contents / postCount,
 		},
 
 		thumbnail: {
 			count: thumbnails,
-			coverage: posts === 0 ? undefined : thumbnails / posts,
+			coverage: postCount === 0 ? undefined : thumbnails / postCount,
 			unique: uniqueThumbnails,
-			uniqueCoverage: posts === 0 ? undefined : uniqueThumbnails / posts,
+			uniqueCoverage:
+				postCount === 0 ? undefined : uniqueThumbnails / postCount,
 		},
 	};
 }

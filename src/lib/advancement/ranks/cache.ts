@@ -6,7 +6,9 @@ import type { Rank, RankDetail } from "@/lib/advancement/ranks/types";
  * page doesn't pull every rank's requirements
  */
 const listKey = "advancement:ranks";
-const detailKey = (slug: string) => `advancement:ranks:${slug}`;
+function detailKey(slug: string) {
+	return `advancement:ranks:${slug}`;
+}
 
 /** read the cached list of ranks */
 export async function readRanks() {

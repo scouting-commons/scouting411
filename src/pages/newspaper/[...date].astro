@@ -59,8 +59,9 @@ const permalink = new URL(`/newspaper/${date}`, Astro.url).href;
 const browseHref = `/news/browse?${queryPostsUrlParams.encode(query)}`;
 
 /** "Friday": every story in an issue ran in its one week */
-const weekday = (post: Post) =>
-	formatDate(toIsoDate(post.date), { weekday: "long" });
+function weekday(post: Post) {
+	return formatDate(toIsoDate(post.date), { weekday: "long" });
+}
 
 /** a section of the side column, under a small ruled label */
 const sideSection = "flex flex-col gap-4";

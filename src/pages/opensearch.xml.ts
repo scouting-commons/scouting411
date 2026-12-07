@@ -5,7 +5,8 @@ import type { APIRoute } from "astro";
  * engine. linked from every page by `Head.astro`
  */
 
-const getDescription = (site: URL) => `<?xml version="1.0" encoding="UTF-8"?>
+function getDescription(site: URL) {
+	return `<?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
 	<ShortName>Scouting411</ShortName>
 	<Description>Search Scouting411 for ranks, merit badges, adventures, resources, and more.</Description>
@@ -16,6 +17,7 @@ const getDescription = (site: URL) => `<?xml version="1.0" encoding="UTF-8"?>
 	<Url type="application/opensearchdescription+xml" rel="self" template="${new URL("/opensearch.xml", site).href}"/>
 </OpenSearchDescription>
 `;
+}
 
 export const GET: APIRoute = ({ site }) => {
 	if (!site) throw new Error("`site` must be set in the astro config");

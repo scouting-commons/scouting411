@@ -33,7 +33,7 @@ export function Page({ initialQuery }: { initialQuery: QueryInput }) {
 		/** push the new query values to the page url */
 		updateUrlQuery(query);
 
-		(async () => {
+		void (async () => {
 			const { error, data } = await safe(rpc.news.posts.query(query));
 
 			if (stale) return;
@@ -67,7 +67,7 @@ export function Page({ initialQuery }: { initialQuery: QueryInput }) {
 				<div className="flex items-center justify-between gap-4">
 					<p className="text-sm text-muted-foreground">
 						{results &&
-							`${Intl.NumberFormat("en-us").format(results.pagination.totalItems)} results`}
+							`${new Intl.NumberFormat("en-us").format(results.pagination.totalItems)} results`}
 					</p>
 					<SecondarySidebarTrigger />
 				</div>
@@ -107,9 +107,9 @@ export function Page({ initialQuery }: { initialQuery: QueryInput }) {
 							maxPage={results.pagination.totalPages}
 							onPageChange={(page) => {
 								if (Number.isInteger(page) && page >= 1) {
-									setQuery((query) => ({
-										...query,
-										paginate: { ...query.paginate, page },
+									setQuery((current) => ({
+										...current,
+										paginate: { ...current.paginate, page },
 									}));
 								}
 							}}

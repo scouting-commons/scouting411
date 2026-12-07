@@ -16,19 +16,19 @@ import {
 } from "@/components/ui/tooltip";
 import { Moon, Sun, Check } from "lucide-react";
 
-/** persistently stores the user's theme preference. */
-const $theme = persistentAtom<"light" | "dark" | "system">("theme", "system");
+type Theme = "light" | "dark" | "system";
 
-export function useTheme() {
-	const theme = useStore($theme);
-	const setTheme = $theme.set;
-	return { theme, setTheme };
+/** persistently stores the user's theme preference. */
+const $theme = persistentAtom<Theme>("theme", "system");
+
+export function setTheme(theme: Theme) {
+	$theme.set(theme);
 }
 
 // NOTE: there is a script in the root layout that handles actually setting the theme on page load / navigation
 
 export function DarkModeControl() {
-	const { theme, setTheme } = useTheme();
+	const theme = useStore($theme);
 
 	// when the theme changes, sync the class to the document
 	React.useEffect(() => {

@@ -82,7 +82,7 @@ export function orderRequirements<T extends UnorderedRequirement>(
 
 	const ordered: OrderedRequirement<T>[] = [];
 
-	const visit = (parentId: string | undefined, depth: number) => {
+	function visit(parentId: string | undefined, depth: number) {
 		const children = (childrenOf.get(parentId) ?? []).toSorted(
 			(a, b) => a.sortOrder - b.sortOrder,
 		);
@@ -93,6 +93,7 @@ export function orderRequirements<T extends UnorderedRequirement>(
 			const childCount = childrenOf.get(requirement.id)?.length ?? 0;
 
 			// typescript can't follow the spread of a generic through Omit
+			// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 			ordered.push({
 				...rest,
 				parentId,
@@ -105,7 +106,7 @@ export function orderRequirements<T extends UnorderedRequirement>(
 
 			visit(requirement.id, depth + 1);
 		}
-	};
+	}
 
 	visit(undefined, 0);
 

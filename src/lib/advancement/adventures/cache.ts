@@ -9,7 +9,9 @@ import type {
  * list page doesn't pull every adventure's requirements
  */
 const listKey = "advancement:adventures";
-const detailKey = (slug: string) => `advancement:adventures:${slug}`;
+function detailKey(slug: string) {
+	return `advancement:adventures:${slug}`;
+}
 
 /** read the cached list of adventures */
 export async function readAdventures() {

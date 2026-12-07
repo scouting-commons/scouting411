@@ -10,7 +10,7 @@ import { ArrowRightIcon } from "lucide-react";
 export const prerender = false;
 
 const { slug } = Astro.params;
-const tag = tags.find((tag) => tag.slug === slug);
+const tag = tags.find((candidate) => candidate.slug === slug);
 
 if (!tag) {
 	return new Response(null, { status: 404 });
@@ -28,16 +28,21 @@ const [featuredPost, ...recentPosts] = posts;
 
 const resources = await rpc.resources.query({ tags: [tag.slug] });
 
-/** the tag's color mixed toward transparent. tags without a color get a neutral gray */
-const tint = (percent: number) =>
-	`color-mix(in oklab, ${tag.color ?? "var(--muted-foreground)"} ${percent}%, transparent)`;
+// tags without a color get a neutral gray
+const tagColor = tag.color ?? "var(--muted-foreground)";
 
-const formatDate = (date: Date) =>
-	date.toLocaleDateString("en-US", {
+/** the tag's color mixed toward transparent */
+function tint(percent: number) {
+	return `color-mix(in oklab, ${tagColor} ${percent}%, transparent)`;
+}
+
+function formatDate(date: Date) {
+	return date.toLocaleDateString("en-US", {
 		year: "numeric",
 		month: "long",
 		day: "numeric",
 	});
+}
 ---
 
 <Layout title={tag.name + " Hub"}>

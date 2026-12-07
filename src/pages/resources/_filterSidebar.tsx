@@ -19,13 +19,15 @@ export function FilterSidebar({
 				label="Types"
 				options={resourceTypes}
 				selected={query.types ?? []}
-				setSelected={(types) => setQuery((query) => ({ ...query, types }))}
+				setSelected={(types) => setQuery((current) => ({ ...current, types }))}
 			/>
 			<CheckboxFilter
 				label="Tags"
 				options={tags}
 				selected={query.tags ?? []}
-				setSelected={(tags) => setQuery((query) => ({ ...query, tags }))}
+				setSelected={(selectedTags) =>
+					setQuery((current) => ({ ...current, tags: selectedTags }))
+				}
 			/>
 		</SidebarContent>
 	);

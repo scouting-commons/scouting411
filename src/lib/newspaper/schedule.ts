@@ -12,11 +12,14 @@ export function latestIssueDate() {
 	return sundayOf(new Date());
 }
 
-const isPublished = (date: IsoDate) => date <= latestIssueDate();
+function isPublished(date: IsoDate) {
+	return date <= latestIssueDate();
+}
 
 // the latest issue lives at /newspaper, so its link never goes stale
-const issueHref = (date: IsoDate) =>
-	date === latestIssueDate() ? "/newspaper" : `/newspaper/${date}`;
+function issueHref(date: IsoDate) {
+	return date === latestIssueDate() ? "/newspaper" : `/newspaper/${date}`;
+}
 
 /** `value` (yyyy-mm-dd) if an issue came out that day */
 export function findIssueDate(value: string) {

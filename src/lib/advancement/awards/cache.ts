@@ -6,7 +6,9 @@ import type { Award, AwardDetail } from "@/lib/advancement/awards/types";
  * list page doesn't pull every award's requirements
  */
 const listKey = "advancement:awards";
-const detailKey = (slug: string) => `advancement:awards:${slug}`;
+function detailKey(slug: string) {
+	return `advancement:awards:${slug}`;
+}
 
 /** read the cached list of awards */
 export async function readAwards() {

@@ -44,10 +44,12 @@ export async function ingestAwards() {
 		awards.map(async (award, i) => {
 			await sleep(requestInterval * i);
 
-			const { data: detail, error } = await tryCatch(fetchAwardDetail(award));
+			const { data: detail, error: detailError } = await tryCatch(
+				fetchAwardDetail(award),
+			);
 
-			if (error) {
-				errors.push({ award: award.slug, reason: String(error) });
+			if (detailError) {
+				errors.push({ award: award.slug, reason: String(detailError) });
 				return;
 			}
 

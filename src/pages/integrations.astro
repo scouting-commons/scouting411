@@ -372,10 +372,10 @@ const clients = [
 
 <script>
 	// open the section a link points at, like /integrations#mcp-server
-	const openLinkedSection = () => {
+	function openLinkedSection() {
 		const target = document.getElementById(location.hash.slice(1));
 		if (target instanceof HTMLDetailsElement) target.open = true;
-	};
+	}
 	openLinkedSection();
 	window.addEventListener("hashchange", openLinkedSection);
 </script>

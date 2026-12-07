@@ -2,6 +2,7 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import {
 	createContext,
 	useContext,
+	useMemo,
 	useState,
 	type ReactNode,
 	type Ref,
@@ -47,10 +48,13 @@ export function SecondarySidebar({
 		else setDesktopOpen((open) => !open);
 	});
 
+	const context = useMemo(
+		() => ({ label, openSheet: () => setSheetOpen(true) }),
+		[label],
+	);
+
 	return (
-		<SecondarySidebarContext
-			value={{ label, openSheet: () => setSheetOpen(true) }}
-		>
+		<SecondarySidebarContext value={context}>
 			<div className="flex md:h-[calc(100svh-var(--spacing-header))]">
 				<div
 					ref={contentRef}

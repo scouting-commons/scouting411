@@ -3,6 +3,10 @@ import type { Feed } from "@/lib/news/feeds/types";
 
 const site = import.meta.env.SITE;
 
+function absolute(href: string) {
+	return new URL(href, site).toString();
+}
+
 /**
  * a feed's links, with the site-relative ones resolved against the site origin
  *
@@ -12,8 +16,6 @@ const site = import.meta.env.SITE;
  * trailing slash to bare origins).
  */
 function absolutizeLinks(links: Feed["links"]) {
-	const absolute = (href: string) => new URL(href, site).toString();
-
 	return {
 		overview: absolute(links.overview),
 		browsePosts: absolute(links.browsePosts),

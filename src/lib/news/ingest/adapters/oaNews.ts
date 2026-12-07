@@ -22,10 +22,13 @@ const requestInterval = 500;
  * `p`, a `time[datetime]` and an optional image.
  */
 export const oaNewsAdapter: FeedAdapter = async function* () {
+	// pages are fetched in order so ingest can stop at the first one it already has
 	for (let page = 0; ; page++) {
+		// oxlint-disable-next-line no-await-in-loop
 		const { posts, lastPage } = await fetchPage(page);
 		yield posts;
 		if (page >= lastPage) return;
+		// oxlint-disable-next-line no-await-in-loop
 		await sleep(requestInterval);
 	}
 };

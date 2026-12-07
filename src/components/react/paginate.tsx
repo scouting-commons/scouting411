@@ -30,7 +30,7 @@ export function PaginationControl({
 				min={1}
 				className="h-8 w-12 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
 				value={page}
-				onChange={(e) => onPageChange(e.target.valueAsNumber)}
+				onChange={(event) => onPageChange(event.target.valueAsNumber)}
 			/>
 			{"of"}
 

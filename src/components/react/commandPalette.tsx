@@ -15,7 +15,7 @@ import type { SearchItem } from "@/lib/search/types";
 import { rpc } from "@/rpc/client";
 import { useIsMobile } from "@/util/hooks/use-mobile";
 
-import { useTheme } from "@/components/react/darkModeControl";
+import { setTheme } from "@/components/react/darkModeControl";
 import { Icon } from "@/components/react/icon";
 import {
 	searchItemMedia,
@@ -39,11 +39,8 @@ import { SearchIcon, SunMoonIcon, ZapIcon } from "lucide-react";
 /** global store for whether the command palette is open */
 const $commandPaletteOpen = atom(false);
 
-/** hook for the command palette open/closed state */
-function useCommandPalette() {
-	const open = useStore($commandPaletteOpen);
-	const setOpen = $commandPaletteOpen.set;
-	return { open, setOpen };
+function setOpen(open: boolean) {
+	$commandPaletteOpen.set(open);
 }
 
 /**
@@ -51,7 +48,7 @@ function useCommandPalette() {
  * doesn't render anything until the command palette is actually open.
  * */
 export function CommandPalette() {
-	const { open, setOpen } = useCommandPalette();
+	const open = useStore($commandPaletteOpen);
 	const isMobile = useIsMobile();
 
 	useHotkey("/", () => setOpen(true));
@@ -80,8 +77,6 @@ export function CommandPalette() {
 
 /** the trigger button used in the site header */
 export function CommandPaletteTrigger() {
-	const { setOpen } = useCommandPalette();
-
 	return (
 		<Button
 			variant="outline"
@@ -102,7 +97,6 @@ export function CommandPaletteTrigger() {
 }
 
 function CommandPaletteContent() {
-	const { setTheme } = useTheme();
 	const items = useSearchItems();
 	// the input stays uncontrolled; only the query lives in state. searching renders at
 	// most `resultLimit` items, and the full grouped list is memoized, so a keystroke
@@ -168,7 +162,7 @@ function CommandPaletteContent() {
 				],
 			},
 		],
-		[items, setTheme],
+		[items],
 	);
 
 	// every entry paired with its section, for ranking in one flat list
@@ -344,11 +338,11 @@ function useSearchItems() {
 		if (loadedItems) return;
 		let stale = false;
 
-		loadSearchItems()
-			.then((data) => {
-				if (!stale) setItems(data);
-			})
-			.catch(console.error);
+		async function load() {
+			const data = await loadSearchItems();
+			if (!stale) setItems(data);
+		}
+		load().catch(console.error);
 
 		return () => {
 			stale = true;

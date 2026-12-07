@@ -20,6 +20,7 @@ export const adapters = {
 /** run the adapter a feed config names, with its options */
 export function runAdapter(config: AdapterConfig): AsyncGenerator<PostData[]> {
 	// AdapterConfig pairs each type with its own opts, which ts can't follow through the lookup
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 	const adapter = adapters[config.type] as FeedAdapter<unknown>;
 	return adapter("opts" in config ? config.opts : undefined);
 }

@@ -107,8 +107,8 @@ export function FilterSidebar({
 								aria-label="Search posts"
 								value={field.state.value ?? ""}
 								onBlur={field.handleBlur}
-								onChange={(e) =>
-									field.handleChange(e.target.value || undefined)
+								onChange={(event) =>
+									field.handleChange(event.target.value || undefined)
 								}
 							/>
 							{field.state.value && (
@@ -221,8 +221,8 @@ export function FilterSidebar({
 											type="date"
 											value={field.state.value ?? ""}
 											onBlur={field.handleBlur}
-											onChange={(e) =>
-												field.handleChange(e.target.value || undefined)
+											onChange={(event) =>
+												field.handleChange(event.target.value || undefined)
 											}
 										/>
 									</Field>
@@ -320,14 +320,14 @@ export function FilterSidebar({
 					) : (
 						<>
 							<span className="font-semibold text-foreground">
-								{Intl.NumberFormat("en-us").formatRange(
+								{new Intl.NumberFormat("en-us").formatRange(
 									results.pagination.firstItemIndex + 1,
 									results.pagination.lastItemIndex + 1,
 								)}
 							</span>
 							{" of "}
 							<span className="font-semibold text-foreground">
-								{Intl.NumberFormat("en-us").format(
+								{new Intl.NumberFormat("en-us").format(
 									results.pagination.totalItems,
 								)}
 							</span>

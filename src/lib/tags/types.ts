@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 
 import { tagConfigs } from "@/lib/tags/config";
 

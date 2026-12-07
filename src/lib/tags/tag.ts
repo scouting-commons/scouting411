@@ -6,7 +6,7 @@ import type { Tag, TagConfig, TagConfigEntry, TagSlug } from "@/lib/tags/types";
 /** the list of all tags, hydrated and alphabetized */
 export const tags = tagConfigs
 	.map(hydrateTag)
-	.sort((a, b) => a.name.localeCompare(b.name));
+	.toSorted((a, b) => a.name.localeCompare(b.name));
 
 /** create a hydrated tag object from a config */
 function hydrateTag(config: TagConfigEntry): Tag {

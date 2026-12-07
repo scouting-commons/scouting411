@@ -24,7 +24,7 @@ if (!rank) {
 const newest = rank.versions[0]!;
 const requestedVersion = Astro.url.searchParams.get("version");
 const version =
-	rank.versions.find((version) => version.version === requestedVersion) ??
+	rank.versions.find((candidate) => candidate.version === requestedVersion) ??
 	newest;
 
 // only cub scout ranks have adventures

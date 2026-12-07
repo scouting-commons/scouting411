@@ -6,6 +6,8 @@ export type IsoDate = `${number}-${number}-${number}`;
 const dayMs = 24 * 60 * 60 * 1000;
 
 export function toIsoDate(date: Date) {
+	// an iso string starts with yyyy-mm-dd
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 	return date.toISOString().slice(0, 10) as IsoDate;
 }
 
@@ -22,7 +24,7 @@ export function parseIsoDate(value: string) {
 
 	const date = new Date(`${value}T00:00:00Z`);
 	return !Number.isNaN(date.getTime()) && toIsoDate(date) === value
-		? (value as IsoDate)
+		? value
 		: undefined;
 }
 

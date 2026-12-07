@@ -9,7 +9,9 @@ import type {
  * page doesn't pull every badge's requirements
  */
 const listKey = "advancement:meritBadges";
-const detailKey = (slug: string) => `advancement:meritBadges:${slug}`;
+function detailKey(slug: string) {
+	return `advancement:meritBadges:${slug}`;
+}
 
 /** read the cached list of merit badges */
 export async function readMeritBadges() {

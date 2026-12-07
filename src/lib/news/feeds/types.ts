@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 
 import { feedConfigs } from "@/lib/news/feeds/config";
 import type { adapters } from "@/lib/news/ingest/adapters";

@@ -47,12 +47,12 @@ export async function ingestMeritBadges() {
 		meritBadges.map(async (badge, i) => {
 			await sleep(requestInterval * i);
 
-			const { data: detail, error } = await tryCatch(
+			const { data: detail, error: detailError } = await tryCatch(
 				fetchMeritBadgeDetail(badge),
 			);
 
-			if (error) {
-				errors.push({ meritBadge: badge.slug, reason: String(error) });
+			if (detailError) {
+				errors.push({ meritBadge: badge.slug, reason: String(detailError) });
 				return;
 			}
 
