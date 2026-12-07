@@ -565,6 +565,7 @@ export const feedConfigs = [
 				feedUrl:
 					"https://confluence.oa-scouting.org/spaces/createrssfeed.action?types=blogpost&spaces=OALMLC&sort=created&maxResults=1000&timeSpan=3650&showContent=true&publicFeed=true&rssType=rss2&title=OA+LodgeMaster+Support+Center+Blog",
 				// atom feed also available
+				auth: "oa-confluence",
 			},
 		},
 	},

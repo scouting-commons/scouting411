@@ -89,6 +89,12 @@ export default defineConfig({
 				access: "secret",
 				startsWith: "apikey_",
 			}),
+
+			/** confluence.oa-scouting.org personal access token, for the lodgemaster blog behind its login */
+			OA_CONFLUENCE_TOKEN: envField.string({
+				context: "server",
+				access: "secret",
+			}),
 		},
 	},
 

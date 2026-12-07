@@ -1,8 +1,18 @@
 import type { FeedAdapter, PostData } from "@/lib/news/ingest/types";
+import { OA_CONFLUENCE_TOKEN } from "astro:env/server";
 import { parseRssFeed } from "feedsmith";
 
+/** bearer tokens for feeds behind a login, keyed by the `auth` a feed config names */
+const bearerTokens = {
+	"oa-confluence": OA_CONFLUENCE_TOKEN,
+};
+
 export const rssAdapter: FeedAdapter<RssAdapterOpts> = async function* (opts) {
-	const response = await fetch(opts.feedUrl);
+	const response = await fetch(opts.feedUrl, {
+		headers: opts.auth
+			? { Authorization: `Bearer ${bearerTokens[opts.auth]}` }
+			: {},
+	});
 
 	if (response.status !== 200) {
 		throw new Error(
@@ -52,4 +62,6 @@ export const rssAdapter: FeedAdapter<RssAdapterOpts> = async function* (opts) {
 
 type RssAdapterOpts = {
 	feedUrl: string;
+	/** names the bearer token to send, for a feed behind a login */
+	auth?: keyof typeof bearerTokens;
 };
