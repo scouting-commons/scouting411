@@ -1,6 +1,5 @@
 {
 	"name": "scouting411",
-	"version": "0.0.1",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -8,13 +7,14 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
-		"format": "oxfmt",
-		"format:check": "oxfmt --check",
-		"lint": "eslint \"src/**/*\"",
-		"check": "pnpm run astro check && pnpm run format && pnpm run lint && pnpm run knip && echo '✅ All checks passed.'",
-		"validateResourceLinks": "tsx scripts/validateResourceLinks.ts",
-		"knip": "knip --treat-config-hints-as-errors",
-		"db": "drizzle-kit"
+		"db": "drizzle-kit",
+		"check": "astro sync && pnpm run /^check:/",
+		"check:format": "oxfmt --check",
+		"check:types": "astro check",
+		"check:knip": "knip --treat-config-hints-as-errors",
+		"check:lint": "oxlint",
+		"fix": "oxlint --fix; oxfmt",
+		"validateResourceLinks": "tsx scripts/validateResourceLinks.ts"
 	},
 	"dependencies": {
 		"@astrojs/react": "^7.1.1",
@@ -63,7 +63,7 @@
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
 		"@astrojs/compiler-rs": "^0.5.3",
-		"@eslint/js": "^10.0.1",
+		"@tsconfig/strictest": "^2.0.9",
 		"@types/he": "^1.2.3",
 		"@types/qrcode": "^1.5.6",
 		"@types/qs": "^6.15.1",
@@ -71,19 +71,16 @@
 		"@types/react-dom": "^19.3.0",
 		"@types/sanitize-html": "^2.16.2",
 		"drizzle-kit": "^0.31.11",
-		"eslint": "^10.13.0",
-		"eslint-plugin-astro": "^3.2.1",
-		"globals": "^17.13.0",
 		"knip": "^6.43.0",
 		"normalize-url": "^10.0.0",
 		"oxfmt": "0.81.0",
+		"oxlint": "^1.96.0",
+		"oxlint-tsgolint": "^7.0.2009",
 		"tsx": "^4.23.15",
-		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.72.1"
+		"typescript": "^6.0.3"
 	},
 	"engines": {
-		"node": "24.22.2"
+		"node": "26.x"
 	},
-	"engineStrict": true,
 	"packageManager": "pnpm@10.22.0"
 }

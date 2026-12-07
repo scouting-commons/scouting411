@@ -31,9 +31,9 @@ import {
 export const prerender = false;
 
 const date =
-	Astro.params.date === undefined
+	Astro.params["date"] === undefined
 		? latestIssueDate()
-		: findIssueDate(Astro.params.date);
+		: findIssueDate(Astro.params["date"]);
 
 if (!date) {
 	return new Response(null, { status: 404 });

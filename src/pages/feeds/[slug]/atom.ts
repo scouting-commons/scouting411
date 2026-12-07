@@ -9,7 +9,7 @@ export const prerender = false;
 
 // documented by hand in the openapi spec — update `src/rpc/openapi/feedPaths.ts` when this route changes
 export const GET: APIRoute = async (context) => {
-	const slug = context.params.slug!;
+	const slug = context.params["slug"]!;
 	if (!isFeedSlug(slug)) {
 		return new Response("Not found", { status: 404 });
 	}

@@ -1,13 +1,16 @@
 {
-	"extends": "astro/tsconfigs/strictest",
+	"extends": ["astro/tsconfigs/base", "@tsconfig/strictest/tsconfig.json"],
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
-		"baseUrl": ".",
-		"paths": {
-			"@/*": ["src/*"]
-		},
 		"jsx": "react-jsx",
-		"jsxImportSource": "react"
+		"jsxImportSource": "react",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+
+		"exactOptionalPropertyTypes": false,
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true
 	}
 }

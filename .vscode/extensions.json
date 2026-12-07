@@ -1,7 +1,6 @@
 {
 	"recommendations": [
 		"astro-build.astro-vscode",
-		"dbaeumer.vscode-eslint",
 		"oxc.oxc-vscode",
 		"bradlc.vscode-tailwindcss"
 	],
