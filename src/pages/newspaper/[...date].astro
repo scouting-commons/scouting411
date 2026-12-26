@@ -571,14 +571,19 @@ const fluffBelow = fluffOthers.slice(fluffBesideCount);
 		)}
 
 		<nav class="grid grid-cols-3 items-center gap-4 text-sm font-medium print:hidden">
+			{links.previous && (
+				<a
+					href={links.previous}
+					class="flex items-center gap-2 text-primary hover:underline"
+				>
+					<Icon icon={ArrowLeftIcon} small />
+					Previous issue
+				</a>
+			)}
 			<a
-				href={links.previous}
-				class="flex items-center gap-2 text-primary hover:underline"
+				href={browseHref}
+				class="col-start-2 text-center text-primary hover:underline"
 			>
-				<Icon icon={ArrowLeftIcon} small />
-				Previous issue
-			</a>
-			<a href={browseHref} class="text-center text-primary hover:underline">
 				Browse this edition's news
 			</a>
 			{links.next && (

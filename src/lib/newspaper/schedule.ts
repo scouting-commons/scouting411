@@ -6,14 +6,17 @@ import {
 	type IsoDate,
 } from "@/lib/newspaper/dates";
 
-// which issues exist: one each sunday, up to the latest
+// which issues exist: one each sunday, from the first to the latest
+
+/** the issue covering the oldest post in the default visible feeds */
+const firstIssueDate: IsoDate = "2001-11-25";
 
 export function latestIssueDate() {
 	return sundayOf(new Date());
 }
 
 function isPublished(date: IsoDate) {
-	return date <= latestIssueDate();
+	return date >= firstIssueDate && date <= latestIssueDate();
 }
 
 // the latest issue lives at /newspaper, so its link never goes stale
@@ -29,7 +32,7 @@ export function findIssueDate(value: string) {
 		: undefined;
 }
 
-/** the issue a story posted at `date` runs in, once it's come out */
+/** the issue a story posted at `date` runs in, if it's been published */
 export function issueDateFor(date: Date) {
 	const issueDate = addDays(sundayOf(date), 7);
 	return isPublished(issueDate) ? issueDate : undefined;
@@ -45,11 +48,12 @@ export function weekOf(date: IsoDate) {
  * they aren't part of the issue.
  */
 export function issueLinks(date: IsoDate) {
+	const previous = addDays(date, -7);
 	const next = addDays(date, 7);
 
 	return {
 		self: issueHref(date),
-		previous: issueHref(addDays(date, -7)),
+		previous: isPublished(previous) ? issueHref(previous) : undefined,
 		next: isPublished(next) ? issueHref(next) : undefined,
 	};
 }
