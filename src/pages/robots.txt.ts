@@ -4,6 +4,7 @@ function getRobotsTxt(sitemapURL: URL) {
 	return `
 User-agent: *
 Allow: /
+Disallow: /newspaper*?ranked
 
 Sitemap: ${sitemapURL.href}
 `;

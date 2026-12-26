@@ -4,6 +4,7 @@ import { generateRssFeed } from "feedsmith";
 import { getFeedBySlug } from "@/lib/news/feeds/feed";
 import { isFeedSlug } from "@/lib/news/feeds/feed";
 import { rpc } from "@/rpc/client";
+import { untilDailyCrons } from "@/util/cdnCache";
 
 // todo maybe this could just accept a full query as url params and return it as rss,
 // allowing users to make whatever query they want into an rss feed
@@ -85,7 +86,7 @@ export const GET: APIRoute = async (context) => {
 		headers: {
 			"Content-Type": "text/xml",
 			// posts only change in the daily cron, so let the cdn absorb feed reader polling
-			"Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+			"Cache-Control": `public, ${untilDailyCrons()}`,
 		},
 	});
 };

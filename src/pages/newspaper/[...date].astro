@@ -3,7 +3,7 @@ import { defaultVisibleFeedSlugs } from "@/lib/news/feeds/types";
 import type { Post } from "@/lib/news/post";
 import { queryPostsUrlParams } from "@/lib/news/query/urlParams";
 import { compileIssue } from "@/lib/newspaper/compile";
-import { toIsoDate } from "@/lib/newspaper/dates";
+import { addDays, toIsoDate } from "@/lib/newspaper/dates";
 import { formatCounts, formatDate, formatWeek } from "@/lib/newspaper/format";
 import { latestJoke } from "@/lib/newspaper/joke";
 import { rateByValue } from "@/lib/newspaper/rank";
@@ -17,6 +17,7 @@ import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
 import { getTagBySlug } from "@/lib/tags/tag";
 import Photo from "@/pages/newspaper/_Photo.astro";
 import { rpc } from "@/rpc/client";
+import { forDays } from "@/util/cdnCache";
 
 import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
@@ -37,6 +38,12 @@ const date =
 
 if (!date) {
 	return new Response(null, { status: 404 });
+}
+
+// the two newest issues change when the next one comes out: /newspaper moves on
+// to it, and the issue before links to a new address
+if (date < addDays(latestIssueDate(), -7)) {
+	Astro.response.headers.set("Vercel-CDN-Cache-Control", forDays(30));
 }
 
 // compiled on request until issues are compiled ahead of time

@@ -13,6 +13,8 @@ Scouting411 (scouting411.org) is an Astro + React site that aggregates official 
 
 News (Postgres) and advancement (Redis) share one rule: a daily Vercel cron (`vercel.json`) fetches upstream and writes storage, and a page request only reads storage. The cron routes in `src/pages/api/` check a `Bearer ${CRON_SECRET}` header. System status and the newspaper's joke (`src/lib/newspaper/joke.ts`) are the exceptions.
 
+The CDN caches pages and feeds until the crons are done (`src/util/cdnCache.ts`). Update `cronsDoneHour` there when the cron schedule changes. Vercel's Hobby plan can start a cron up to an hour late.
+
 Any page or route that reads Redis or the database must `export const prerender = false`.
 
 ## News: `src/lib/news/`
