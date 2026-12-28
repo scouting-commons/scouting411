@@ -586,6 +586,14 @@ export const resources: Resource[] = [
 		tags: ["national"],
 	},
 	{
+		url: "https://hub.scouting.org/",
+		title: "Scouting America Hub",
+		type: "tool",
+		description:
+			"The tool for managing and renewing your family's memberships, and the eventual replacement for my.Scouting and Scoutbook Plus",
+		tags: ["national", "membership"],
+	},
+	{
 		url: "https://scouting.webdamdb.com/",
 		title: "Brand Center",
 		type: "tool",
