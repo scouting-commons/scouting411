@@ -291,8 +291,8 @@ importers:
         specifier: ^2.18.2
         version: 2.18.2
       scouting-api:
-        specifier: ^0.5.5
-        version: 0.5.5
+        specifier: ^0.6.0
+        version: 0.6.0
       shadcn:
         specifier: ^4.24.1
         version: 4.24.1
@@ -4384,8 +4384,8 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
-  scouting-api@0.5.5:
-    resolution: {integrity: sha512-tmPLmwKkkrpfFh3PEFzXc7DUSlwsBJzeFNtpHjBcaX88wbog6gIpAniQPgbZtWRRGPhXftlKyKuRNjLjWJk2tw==}
+  scouting-api@0.6.0:
+    resolution: {integrity: sha512-ZfNl0nzSpv3x/mYn5GRmiY/Bj0HuRkl2fcJOPpL5fhc50TqUrDAH12MzgMgF82M0TGDfpPEji+oCvSvhvt+VVw==}
 
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
@@ -8644,7 +8644,7 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  scouting-api@0.5.5:
+  scouting-api@0.6.0:
     dependencies:
       zod: 4.6.7
 
