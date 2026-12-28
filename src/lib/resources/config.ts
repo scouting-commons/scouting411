@@ -153,6 +153,45 @@ export const resources: Resource[] = [
 		tags: ["duty-to-god"],
 	},
 	{
+		url: "https://www.scouting.org/training/",
+		title: "Training Homepage",
+		type: "website",
+		description: "The homepage for Scouting America youth and adult training",
+		tags: ["training"],
+	},
+	{
+		url: "https://www.scouting.org/outdoor-programs/",
+		title: "Outdoor Programs Homepage",
+		type: "website",
+		description:
+			"The homepage for Scouting America's camping, aquatics, climbing, conservation, and other outdoor programs",
+		tags: ["outdoor-program"],
+	},
+	{
+		url: "https://www.scouting.org/international/jota-joti/",
+		title: "JOTA-JOTI Homepage",
+		type: "website",
+		description:
+			"The homepage for Jamboree on the Air and Jamboree on the Internet, the annual worldwide Scouting event held over radio and online",
+		tags: ["international"],
+	},
+	{
+		url: "https://www.philmontscoutranch.org/ptc/",
+		title: "Philmont Training Center Homepage",
+		type: "website",
+		description:
+			"Training, conferences, and family programs at Philmont Scout Ranch",
+		tags: ["training", "high-adventure"],
+	},
+	{
+		url: "https://www.philmontscoutranch.org/museums/",
+		title: "National Scouting Museum Homepage",
+		type: "website",
+		description:
+			"The homepage of the National Scouting Museum and Philmont's other museums",
+		tags: ["national"],
+	},
+	{
 		url: "https://licensingbsa.org/",
 		title: "Licensing Programs Homepage",
 		type: "website",
@@ -360,6 +399,109 @@ export const resources: Resource[] = [
 		tags: ["duty-to-god"],
 	},
 	{
+		url: "https://www.scouting.org/skills/merit-badges/",
+		title: "Merit Badge Hub",
+		type: "reference",
+		description:
+			"Merit badge requirements, digital resource guides, and counselor information",
+		tags: ["scouts-bsa", "advancement"],
+	},
+	{
+		url: "https://www.scouting.org/health-and-safety/safeguarding-youth/",
+		title: "Safeguarding Youth",
+		type: "reference",
+		description:
+			"Youth protection policies, training, and reporting information",
+		tags: ["national", "training"],
+	},
+	{
+		url: "https://www.scouting.org/health-and-safety/incident-report/",
+		title: "Incident Reporting",
+		type: "reference",
+		description:
+			"How to report accidents, near misses, and membership infractions",
+		tags: ["national"],
+	},
+	{
+		url: "https://www.scouting.org/resources/unit-and-membership-renewal/",
+		title: "Unit and Membership Renewal",
+		type: "reference",
+		description:
+			"Instructions and current changes for renewing units and memberships",
+		tags: ["membership"],
+	},
+	{
+		url: "https://www.scouting.org/programs/venturing/about-venturing/venturing-resources/",
+		title: "Venturing Resources",
+		type: "reference",
+		description:
+			"Handbooks, crew operations guides, training, and awards information for Venturing",
+		tags: ["venturing"],
+	},
+	{
+		url: "https://www.scouting.org/programs/sea-scouts/resources/",
+		title: "Sea Scout Resources",
+		type: "reference",
+		description:
+			"Manual, program, training, and recruiting resources for Sea Scout ships",
+		tags: ["sea-scouts"],
+	},
+	{
+		url: "https://www.scouting.org/commissioners/resources/",
+		title: "Commissioner Resources",
+		type: "reference",
+		description: "The commissioner manuals and supporting documents",
+		tags: ["commissioners"],
+	},
+	{
+		url: "https://www.scouting.org/commissioners/roundtable-support/",
+		title: "Roundtable Support",
+		type: "reference",
+		description:
+			"Planning guides and session materials for running roundtables",
+		tags: ["commissioners", "training"],
+	},
+	{
+		url: "https://oa-scouting.org/resources",
+		title: "Order of the Arrow Resources",
+		type: "reference",
+		description:
+			"Publications, forms, and lodge support materials for the Order of the Arrow",
+		tags: ["order-of-the-arrow"],
+	},
+	{
+		url: "https://www.exploring.org/activity-library/",
+		title: "Exploring Activity Library",
+		type: "reference",
+		description:
+			"Ready-to-run activities for Exploring posts and clubs, by career field",
+		tags: ["exploring"],
+	},
+	{
+		url: "https://www.philmontscoutranch.org/resources/",
+		title: "Philmont Resource Toolbox",
+		type: "reference",
+		description:
+			"Guidebooks, itineraries, equipment lists, and forms for preparing for Philmont",
+		tags: ["high-adventure"],
+	},
+	{
+		url: "https://seabaseha.org/scouts/resources/",
+		title: "Sea Base Resources",
+		type: "reference",
+		description:
+			"Participant guides, forms, and eligibility information for Sea Base adventures",
+		tags: ["high-adventure"],
+	},
+	{
+		url: "https://www.scouting.org/resources/relationships/religious-observances/",
+		title: "Calendar of Religious Observances",
+		type: "reference",
+		description:
+			"Religious holidays to consider when scheduling Scouting events",
+		tags: ["duty-to-god"],
+	},
+	{
 		url: "https://www.scouting.org/awards/scholarships/",
 		title: "Scholarships",
 		type: "reference",
@@ -383,6 +525,14 @@ export const resources: Resource[] = [
 		tags: ["national"],
 	},
 	{
+		url: "https://www.scouting.org/health-and-safety/ahmr/",
+		title: "Annual Health and Medical Record",
+		type: "form",
+		description:
+			"The health form every participant in Scouting activities completes at least once a year",
+		tags: ["national", "outdoor-program"],
+	},
+	{
 		url: "https://filestore.scouting.org/filestore/pdf/34405.pdf",
 		title: "Merit Badge Counselor Information",
 		type: "form",
@@ -403,6 +553,14 @@ export const resources: Resource[] = [
 		title: "Be a Scout",
 		type: "tool",
 		description: "The tool for browsing Scouting units by location",
+		tags: ["membership"],
+	},
+	{
+		url: "https://www.scouting.org/about/local-council-locator/",
+		title: "Local Council Locator",
+		type: "tool",
+		description:
+			"The tool for finding the local council that serves a ZIP code",
 		tags: ["membership"],
 	},
 	{
@@ -461,6 +619,14 @@ export const resources: Resource[] = [
 		title: "LodgeMaster",
 		type: "tool",
 		description: "The tool for managing Order of the Arrow lodges",
+		tags: ["order-of-the-arrow"],
+	},
+	{
+		url: "https://registration.oa-scouting.org/",
+		title: "OA Event Registration",
+		type: "tool",
+		description:
+			"The tool for registering for Order of the Arrow events (NOAERS)",
 		tags: ["order-of-the-arrow"],
 	},
 	{
