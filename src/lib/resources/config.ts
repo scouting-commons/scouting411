@@ -12,6 +12,27 @@ export const resources: Resource[] = [
 		tags: ["national"],
 	},
 	{
+		url: "https://www.scouting.org/programs/cub-scouts/",
+		title: "Cub Scouts Homepage",
+		type: "website",
+		description: "The homepage of the Cub Scouts program",
+		tags: ["cub-scouts"],
+	},
+	{
+		url: "https://www.scouting.org/programs/scouts-bsa/",
+		title: "Scouts BSA Homepage",
+		type: "website",
+		description: "The homepage of the Scouts BSA program",
+		tags: ["scouts-bsa"],
+	},
+	{
+		url: "https://www.scouting.org/programs/venturing/",
+		title: "Venturing Homepage",
+		type: "website",
+		description: "The homepage of the Venturing program",
+		tags: ["venturing"],
+	},
+	{
 		url: "https://oa-scouting.org",
 		title: "Order of the Arrow Homepage",
 		type: "website",
@@ -117,6 +138,21 @@ export const resources: Resource[] = [
 		tags: ["outdoor-program"],
 	},
 	{
+		url: "https://www.scouting.org/commissioners/",
+		title: "Commissioners Homepage",
+		type: "website",
+		description: "The homepage for Scouting America commissioners",
+		tags: ["commissioners"],
+	},
+	{
+		url: "https://dutytogodbsa.org/",
+		title: "Duty to God Homepage",
+		type: "website",
+		description:
+			"Duty to God resources from the National Religious Relationships Committee",
+		tags: ["duty-to-god"],
+	},
+	{
 		url: "https://licensingbsa.org/",
 		title: "Licensing Programs Homepage",
 		type: "website",
@@ -194,6 +230,13 @@ export const resources: Resource[] = [
 
 	// periodicals and newsletters
 	{
+		url: "https://scoutlife.org/",
+		title: "Scout Life",
+		type: "news",
+		description: "The official youth magazine of Scouting America",
+		tags: ["national"],
+	},
+	{
 		url: "https://www.philmontscoutranch.org/resources/philnews/",
 		title: "PhilNews",
 		type: "news",
@@ -265,6 +308,21 @@ export const resources: Resource[] = [
 		tags: ["national"],
 	},
 	{
+		url: "https://www.scouting.org/health-and-safety/gss/",
+		title: "Guide to Safe Scouting",
+		type: "reference",
+		description: "The official guide to conducting Scouting activities safely",
+		tags: ["national", "outdoor-program"],
+	},
+	{
+		url: "https://www.scouting.org/programs/cub-scouts/leader-resources/",
+		title: "Cub Scout Leader Resources",
+		type: "reference",
+		description:
+			"Planning tools, guides, and meeting resources for Cub Scout leaders",
+		tags: ["cub-scouts"],
+	},
+	{
 		url: "https://www.scouting.org/resources/guide-to-advancement/",
 		title: "Guide to Advancement",
 		type: "reference",
@@ -309,6 +367,13 @@ export const resources: Resource[] = [
 		tags: ["advancement"],
 	},
 	{
+		url: "https://www.scouting.org/awards/religious-awards/",
+		title: "Religious Emblems Programs",
+		type: "reference",
+		description: "The religious emblems programs approved by Scouting America",
+		tags: ["duty-to-god"],
+	},
+	{
 		url: "https://www.scouting.org/awards/scholarships/",
 		title: "Scholarships",
 		type: "reference",
@@ -324,6 +389,13 @@ export const resources: Resource[] = [
 	},
 
 	// forms
+	{
+		url: "https://www.scouting.org/resources/forms/",
+		title: "Scouting Forms",
+		type: "form",
+		description: "Forms and applications from the National Council",
+		tags: ["national"],
+	},
 	{
 		url: "https://filestore.scouting.org/filestore/pdf/34405.pdf",
 		title: "Merit Badge Counselor Information",
