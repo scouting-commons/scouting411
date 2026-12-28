@@ -15,6 +15,7 @@ function hydrateFeed(opts: FeedConfigEntry): Feed {
 		slug: opts.slug,
 		description: opts.description,
 		coverImageSrc: opts.coverImageSrc,
+		tags: opts.tags,
 		links: {
 			overview: `/news/sources/${opts.slug}`,
 			browsePosts: `/news/browse?${queryPostsUrlParams.encode({

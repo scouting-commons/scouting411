@@ -209,7 +209,7 @@ export const feedConfigs = [
 		},
 	},
 	{
-		name: "Scouting Alumni",
+		name: "Scouting Alumni News",
 		slug: "scouting-alumni",
 		tags: ["alumni"],
 		defaultVisible: true,
@@ -503,7 +503,7 @@ export const feedConfigs = [
 		},
 	},
 	{
-		name: "Scouting America Foundation",
+		name: "Scouting America Foundation News",
 		slug: "scouting-america-foundation",
 		tags: [],
 		defaultVisible: true,
@@ -602,7 +602,7 @@ export const feedConfigs = [
 		},
 	},
 	{
-		name: "Duty to God BSA",
+		name: "Duty to God Blog",
 		slug: "duty-to-god",
 		tags: ["duty-to-god"],
 		defaultVisible: true,

@@ -7,7 +7,7 @@ import { meritBadgePath } from "@/lib/advancement/meritBadges/types";
 import { listRanks } from "@/lib/advancement/ranks/query";
 import { rankPath } from "@/lib/advancement/ranks/types";
 import { feeds } from "@/lib/news/feeds/feed";
-import { queryResources } from "@/lib/resources/query";
+import { resources } from "@/lib/resources/config";
 import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
 import type { SearchItem } from "@/lib/search/types";
 import { getTagBySlug, tags } from "@/lib/tags/tag";
@@ -69,7 +69,7 @@ const sources: (() => SearchItem[] | Promise<SearchItem[]>)[] = [
 			external: false,
 		})),
 	() =>
-		queryResources().map((resource) => ({
+		resources.map((resource) => ({
 			id: resource.url,
 			type: "resource",
 			name: resource.title,

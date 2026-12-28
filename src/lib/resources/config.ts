@@ -213,13 +213,6 @@ export const resources: Resource[] = [
 
 	// feeds
 	{
-		url: "https://scoutingwire.org",
-		title: "Scouting Wire",
-		type: "news",
-		description: "The Official Blog of the Scouting Movement",
-		tags: ["national"],
-	},
-	{
 		url: "https://www.scouting.org/commissioners/newsletter-eblast/",
 		title: "Commissioner Newsletter",
 		type: "news",
@@ -230,13 +223,6 @@ export const resources: Resource[] = [
 
 	// periodicals and newsletters
 	{
-		url: "https://scoutlife.org/",
-		title: "Scout Life",
-		type: "news",
-		description: "The official youth magazine of Scouting America",
-		tags: ["national"],
-	},
-	{
 		url: "https://www.philmontscoutranch.org/resources/philnews/",
 		title: "PhilNews",
 		type: "news",
@@ -246,7 +232,7 @@ export const resources: Resource[] = [
 	},
 	{
 		url: "https://seascout.org/program-updates/",
-		title: "Sea Scouts Program Updates",
+		title: "Sea Scouts Program Updates (seascout.org)",
 		type: "news",
 		description:
 			"This page includes the latest information concerning resources and developments affecting the Sea Scouts program.",

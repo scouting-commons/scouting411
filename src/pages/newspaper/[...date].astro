@@ -13,6 +13,7 @@ import {
 	latestIssueDate,
 	weekOf,
 } from "@/lib/newspaper/schedule";
+import { resources } from "@/lib/resources/config";
 import { getResourceTypeBySlug } from "@/lib/resources/resourceTypes";
 import { getTagBySlug } from "@/lib/tags/tag";
 import Photo from "@/pages/newspaper/_Photo.astro";
@@ -48,9 +49,8 @@ if (date < addDays(latestIssueDate(), -7)) {
 
 // compiled on request until issues are compiled ahead of time
 const query = { feeds: defaultVisibleFeedSlugs, filter: weekOf(date) };
-const [{ posts }, resources, joke] = await Promise.all([
+const [{ posts }, joke] = await Promise.all([
 	rpc.news.posts.query({ ...query, paginate: false }),
-	rpc.resources.query(),
 	latestJoke(date),
 ]);
 // `?ranked` lists every story by jev's rating in place of the laid-out issue

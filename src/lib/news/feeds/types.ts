@@ -45,6 +45,8 @@ export type Feed = {
 	slug: FeedSlug;
 	description: string;
 	coverImageSrc: string;
+	/** the tags whose hubs show this feed's posts. empty when it has none */
+	tags: TagSlug[];
 	links: {
 		/** relative href to the detail page for this feed */
 		overview: string;

@@ -9,7 +9,8 @@ export function queryResourcesTool(server: McpServer) {
 		{
 			inputSchema: queryResourcesInputSchema,
 			description: `A list of all resources on Scouting411. Resources are external links to
-websites, tools, reference documents, and other items of interest.`,
+websites, tools, reference documents, and other items of interest. Each news source is
+included, linking to its page on Scouting411.`,
 			annotations: {
 				readOnlyHint: true,
 				title: "Get Resources",

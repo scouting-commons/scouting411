@@ -74,6 +74,8 @@ Per-type quirks:
 
 `src/lib/resources/config.ts` is a hand-maintained `Resource[]`. Apply the inclusion criteria in `README.md` as written. They are stricter than they look: national-level official publications only, whole series rather than single items, current versions, no individual forms. Requests arrive as GitHub issues via `.github/ISSUE_TEMPLATE/`.
 
+`queryResources` adds every news feed to that list as a `news` resource, generated from the feed config and linked to the feed's Scouting411 page. Add a publication to `resources/config.ts` only when no feed covers it. Search and the newspaper's featured resource read `config.ts` directly, so they skip the generated entries.
+
 ## Search: `src/lib/search/`
 
 One search over the site's named things (pages, hubs, feeds, resources, advancement), shared by the command palette, the `/search` page, the browser search provider, REST, and MCP. It matches names only: news posts and requirement text are out of scope by design (news has `query_posts` and the browse page).
