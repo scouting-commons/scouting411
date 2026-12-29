@@ -65,12 +65,14 @@ You'll need a `.env` with `DATABASE_URL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_RED
 
 Bug reports, feature ideas, resource requests, and pull requests are all welcome on the [issue tracker](https://github.com/scouting-commons/scouting411/issues/new/choose). To report a security issue, see [SECURITY.md](https://github.com/scouting-commons/.github/blob/main/SECURITY.md). Our [code of conduct](https://github.com/scouting-commons/.github/blob/main/CODE_OF_CONDUCT.md) is short: follow the Scout Oath and Scout Law.
 
+## License
+
+[AGPL-3.0](LICENSE). This covers Scouting411's own code and writing only. Scouting America's content, including posts, requirements, images, logos, and the [podcast archive](src/lib/news/ingest/adapters/podcast-archive/data.json) stored in this repository, belongs to its respective owners.
+
 ---
 
 <div align="center">
 
-<sub>Scouting411 is an independent community project and is not affiliated with or endorsed by Scouting America. Licensed under [AGPL-3.0](LICENSE).</sub>
-
-<sub>_Be Prepared. Do a Good Turn Daily._</sub>
+<sub>Scouting411 is an independent community project and is not affiliated with or endorsed by Scouting America.</sub>
 
 </div>
