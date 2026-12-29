@@ -177,7 +177,7 @@ function NewsCarousel({
 				className="flex flex-col gap-3"
 			>
 				<div className="flex items-center justify-between gap-2">
-					<h2 className="flex items-center gap-2 font-serif text-lg font-bold">
+					<h2 className="flex items-center gap-2 font-heading text-lg font-bold">
 						<Icon icon={NewspaperIcon} className="text-muted-foreground" />
 						Top Stories
 					</h2>
@@ -253,7 +253,7 @@ function NewsList({ posts }: { posts: Post[] }) {
 							href={post.url}
 							rel="noopener noreferrer"
 							target="_blank"
-							className="w-fit font-serif text-lg leading-snug font-bold wrap-anywhere text-primary hover:underline"
+							className="w-fit font-heading text-lg leading-snug font-bold wrap-anywhere text-primary hover:underline"
 						>
 							{post.title}
 						</a>
@@ -305,7 +305,7 @@ function SearchResult({ item, origin }: { item: SearchItem; origin: string }) {
 						target: "_blank",
 						rel: "noopener noreferrer",
 					})}
-					className="w-fit font-serif text-lg leading-snug font-bold text-primary hover:underline"
+					className="w-fit font-heading text-lg leading-snug font-bold text-primary hover:underline"
 				>
 					{item.name}
 					{item.external && (

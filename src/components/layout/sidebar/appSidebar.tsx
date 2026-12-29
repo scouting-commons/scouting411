@@ -4,7 +4,6 @@ import { NavGroup } from "@/components/layout/sidebar/navGroup";
 import { NavLink } from "@/components/layout/sidebar/navLink";
 import { CommandPaletteTrigger } from "@/components/react/commandPalette";
 import { DarkModeControl } from "@/components/react/darkModeControl";
-import { Badge } from "@/components/ui/badge";
 import {
 	Sidebar,
 	SidebarHeader,
@@ -34,19 +33,26 @@ export function AppSidebar({ url }: { url: URL }) {
 			className="border-r border-sidebar-border"
 			aria-label="Main sidebar"
 		>
-			<SidebarHeader className="flex h-header shrink-0 flex-row items-center justify-between gap-2 border-b border-sidebar-border px-4">
-				<a
-					href="/"
-					className="font-display text-lg font-extrabold text-sidebar-primary"
-				>
-					Scouting411
+			<SidebarHeader className="flex h-header shrink-0 flex-row items-center gap-2.5 border-b border-sidebar-border px-4">
+				<a href="/" tabIndex={-1} aria-hidden>
+					<img src="/favicon.svg" alt="" className="size-8" />
 				</a>
-				<Badge
-					variant="secondary"
-					className="font-mono text-sidebar-foreground/70"
-				>
-					alpha
-				</Badge>
+				<div className="flex flex-col gap-0.5">
+					<a
+						href="/"
+						className="w-fit font-heading text-lg leading-none font-extrabold text-sidebar-primary"
+					>
+						Scouting411
+					</a>
+					<a
+						href="https://scoutingcommons.org"
+						rel="noopener noreferrer"
+						target="_blank"
+						className="w-fit text-[0.6875rem] leading-none whitespace-nowrap text-sidebar-foreground/70 hover:text-sidebar-foreground"
+					>
+						A Scouting Commons project
+					</a>
+				</div>
 			</SidebarHeader>
 
 			<SidebarContent className="flex h-full flex-col gap-4 overflow-auto py-3">
@@ -179,21 +185,9 @@ export function AppSidebar({ url }: { url: URL }) {
 						<DarkModeControl />
 					</TooltipProvider>
 				</div>
-				<div className="flex flex-col gap-0.5 text-xs text-sidebar-foreground/50">
-					<span>
-						A project by{" "}
-						<a
-							href="https://scoutingcommons.org"
-							rel="noopener noreferrer"
-							target="_blank"
-							className="underline underline-offset-2 hover:text-sidebar-foreground"
-						>
-							Scouting Commons
-						</a>
-						.
-					</span>
-					<span>Not affiliated with Scouting America.</span>
-				</div>
+				<span className="text-xs text-sidebar-foreground/50">
+					Not affiliated with Scouting America.
+				</span>
 			</SidebarFooter>
 		</Sidebar>
 	);

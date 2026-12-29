@@ -84,7 +84,7 @@ function Section({
 }) {
 	return (
 		<section className="flex flex-col gap-4">
-			<h2 className="font-serif text-xl font-bold">{title}</h2>
+			<h2 className="font-heading text-xl font-bold">{title}</h2>
 			{children}
 		</section>
 	);

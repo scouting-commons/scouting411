@@ -75,7 +75,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 
 		{ranks.map((rank) => (
 			<section id={rank.slug} class="flex scroll-mt-8 flex-col gap-4">
-				<h2 class="border-b pb-2 font-serif text-xl font-bold">
+				<h2 class="border-b pb-2 font-heading text-xl font-bold">
 					<a href={rankPath(rank.slug)} class="hover:text-primary">
 						{rank.name}
 					</a>
@@ -99,7 +99,7 @@ const ranks = [...Map.groupBy(adventures, (adventure) => adventure.rank.slug)]
 										loading="lazy"
 										class="size-20 object-contain"
 									/>
-									<span class="font-serif text-sm font-bold group-hover:text-primary">
+									<span class="font-heading text-sm font-bold group-hover:text-primary">
 										{adventure.name}
 									</span>
 								</a>

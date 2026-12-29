@@ -30,7 +30,7 @@ export function PostComponent({ post }: { post: Post }) {
 						href={post.url}
 						rel="noopener noreferrer"
 						target="_blank"
-						className="font-serif text-lg font-bold wrap-anywhere hyphens-auto text-primary hover:underline @xl:text-xl"
+						className="font-heading text-lg font-bold wrap-anywhere hyphens-auto text-primary hover:underline @xl:text-xl"
 					>
 						{post.title}
 					</a>

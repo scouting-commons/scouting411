@@ -84,7 +84,7 @@ const clients = [
 		>
 			<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
 				<div class="flex flex-col gap-1">
-					<h2 class="flex items-center gap-2 font-serif text-xl font-bold">
+					<h2 class="flex items-center gap-2 font-heading text-xl font-bold">
 						<Icon icon={SearchIcon} className="text-muted-foreground" />
 						Search engine
 					</h2>
@@ -117,7 +117,7 @@ const clients = [
 		>
 			<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
 				<div class="flex flex-col gap-1">
-					<h2 class="flex items-center gap-2 font-serif text-xl font-bold">
+					<h2 class="flex items-center gap-2 font-heading text-xl font-bold">
 						<Icon icon={RssIcon} className="text-muted-foreground" />
 						RSS feeds
 					</h2>
@@ -168,7 +168,7 @@ const clients = [
 
 				<div class="flex flex-col items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 p-4 px-5 sm:flex-row sm:items-center sm:justify-between">
 					<div>
-						<div class="mb-2 font-serif font-bold">Import All Feeds</div>
+						<div class="mb-2 font-heading font-bold">Import All Feeds</div>
 						<p class="text-sm text-muted-foreground">
 							Add every Scouting411 feed to your reader at once via OPML.
 						</p>
@@ -238,7 +238,7 @@ const clients = [
 		>
 			<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
 				<div class="flex flex-col gap-1">
-					<h2 class="flex items-center gap-2 font-serif text-xl font-bold">
+					<h2 class="flex items-center gap-2 font-heading text-xl font-bold">
 						<Icon icon={BotIcon} className="text-muted-foreground" />
 						MCP server
 					</h2>
@@ -263,7 +263,7 @@ const clients = [
 					</p>
 
 					<div class="flex flex-col gap-2 rounded-lg border border-primary/30 bg-primary/5 p-4 px-5">
-						<div class="font-serif font-bold">Server URL</div>
+						<div class="font-heading font-bold">Server URL</div>
 						<code class="w-fit rounded border bg-background px-2 py-1 font-mono text-sm wrap-anywhere select-all">
 							{mcpUrl}
 						</code>
@@ -275,11 +275,11 @@ const clients = [
 				</div>
 
 				<div class="flex flex-col gap-4">
-					<h3 class="font-serif text-lg font-bold">What it can do</h3>
+					<h3 class="font-heading text-lg font-bold">What it can do</h3>
 					<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 						{capabilities.map((capability) => (
 							<li class="flex flex-col gap-1 rounded-lg border bg-card p-4">
-								<span class="font-serif font-bold">{capability.title}</span>
+								<span class="font-heading font-bold">{capability.title}</span>
 								<span class="text-sm text-muted-foreground">
 									{capability.description}
 								</span>
@@ -293,7 +293,7 @@ const clients = [
 				</div>
 
 				<div class="flex flex-col gap-4">
-					<h3 class="font-serif text-lg font-bold">Setup</h3>
+					<h3 class="font-heading text-lg font-bold">Setup</h3>
 					<div class="flex flex-col gap-5">
 						{clients.map((client) => (
 							<div class="flex flex-col gap-2">
@@ -312,7 +312,7 @@ const clients = [
 				</div>
 
 				<div class="flex flex-col gap-3">
-					<h3 class="font-serif text-lg font-bold">Good to know</h3>
+					<h3 class="font-heading text-lg font-bold">Good to know</h3>
 					<ul class="flex flex-col gap-1.5 text-sm">
 						<li class="flex gap-2">
 							<span class="text-muted-foreground">&bull;</span>
@@ -341,7 +341,7 @@ const clients = [
 		>
 			<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
 				<div class="flex flex-col gap-1">
-					<h2 class="flex items-center gap-2 font-serif text-xl font-bold">
+					<h2 class="flex items-center gap-2 font-heading text-xl font-bold">
 						<Icon icon={CodeXmlIcon} className="text-muted-foreground" />
 						REST API
 					</h2>

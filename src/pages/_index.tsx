@@ -28,12 +28,17 @@ const quickLinks = [
 
 export function Page() {
 	return (
-		<div className="flex w-full flex-col items-center gap-20 p-8 pt-24 pb-20">
+		<div className="relative isolate flex w-full flex-col items-center gap-20 p-8 pt-20 pb-20">
+			<div
+				aria-hidden
+				className="absolute inset-x-0 top-0 -z-10 h-128 bg-primary topo-lines opacity-20"
+			/>
 			<div className="flex w-full flex-col items-center py-8">
-				<h1 className="mb-3.5 text-center font-display text-3xl font-extrabold text-primary min-[380px]:text-4xl">
+				<img src="/favicon.svg" alt="" className="mb-4 size-16" />
+				<h1 className="mb-3.5 text-center font-heading text-3xl font-extrabold text-primary min-[380px]:text-4xl">
 					Scouting411
 				</h1>
-				<h2 className="mb-6 text-center font-serif text-lg text-muted-foreground">
+				<h2 className="mb-6 text-center text-lg text-muted-foreground">
 					The unofficial front page of Scouting America
 				</h2>
 
@@ -58,7 +63,7 @@ export function Page() {
 			</div>
 
 			<div className="flex w-full max-w-5xl flex-col gap-4">
-				<p className="mx-auto mb-4 max-w-2xl text-center font-serif text-muted-foreground">
+				<p className="mx-auto mb-4 max-w-2xl text-center text-muted-foreground">
 					Official Scouting America news and resources are scattered across
 					dozens of blogs, podcasts, newsrooms, websites, and PDF libraries.
 					Scouting411 gathers it all into one place and serves it up in every
@@ -211,7 +216,7 @@ function Card({
 }) {
 	return (
 		<div className="flex flex-col gap-3 rounded-xl border border-border/60 p-5">
-			<h3 className="flex items-center gap-2 font-serif text-base font-bold">
+			<h3 className="flex items-center gap-2 font-heading text-base font-bold">
 				<Icon icon={icon} className="text-muted-foreground" />
 				{title}
 			</h3>

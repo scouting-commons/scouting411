@@ -14,7 +14,7 @@ export function Resource({ resource }: { resource: Resource }) {
 					href={resource.url}
 					rel="noopener noreferrer"
 					target="_blank"
-					className="font-serif text-xl font-bold text-primary hover:underline"
+					className="font-heading text-xl font-bold text-primary hover:underline"
 				>
 					{resource.title}
 				</a>

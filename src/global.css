@@ -6,10 +6,10 @@
 	--color-white: #ffffff;
 	--color-black: #000000;
 
-	/* brand colors sourced from https://scene.zeplin.io/project/59b6b6554fc4d8840a822300 */
+	/* brand colors: https://github.com/scouting-commons/.github/tree/main/brand */
+	--color-forest: #1d5c3f;
+	--color-forest-light: #7acda3;
 
-	--color-blue: #003f87;
-	--color-blue-light: #067eeb;
 	--color-green: #039b03; /* matrix green */
 
 	--color-gray-1: #f2f2f2;
@@ -23,9 +23,10 @@
 	--color-gray-9: #333333;
 	--color-gray-10: #1a1a1a;
 
-	--font-serif: var(--font-roboto-slab);
-	--font-sans: var(--font-roboto);
-	--font-display: var(--font-montserrat);
+	--font-heading: var(--font-national-park);
+	--font-sans: var(--font-public-sans);
+	--font-mono: var(--font-jetbrains-mono);
+	--font-serif: var(--font-roboto-slab); /* the newspaper's typeface */
 
 	--animate-marquee: marquee 120s linear infinite;
 	@keyframes marquee {
@@ -38,6 +39,15 @@
 @theme {
 	/* height of the app header, as h-header / mt-header utilities */
 	--spacing-header: calc(var(--spacing) * 13);
+}
+
+/* contour lines in the element's background color, fading out downward */
+@utility topo-lines {
+	mask-image:
+		url("./assets/topo.svg"), linear-gradient(to bottom, black, transparent);
+	mask-position: center;
+	mask-size: cover;
+	mask-composite: intersect;
 }
 
 /* SHADCN STUFF */
@@ -55,8 +65,6 @@
 }
 
 @theme inline {
-	--font-heading: var(--font-sans);
-
 	--color-sidebar-ring: var(--sidebar-ring);
 
 	--color-sidebar-border: var(--sidebar-border);
@@ -142,7 +150,7 @@
 	--card-foreground: oklch(0.145 0 0);
 	--popover: oklch(1 0 0);
 	--popover-foreground: oklch(0.145 0 0);
-	--primary: var(--color-blue);
+	--primary: var(--color-forest);
 	--primary-foreground: oklch(0.985 0 0);
 	--secondary: oklch(0.97 0 0);
 	--secondary-foreground: oklch(0.205 0 0);
@@ -179,7 +187,7 @@
 		--card-foreground: oklch(0.985 0 0);
 		--popover: oklch(0.205 0 0);
 		--popover-foreground: oklch(0.985 0 0);
-		--primary: var(--color-blue-light);
+		--primary: var(--color-forest-light);
 		--primary-foreground: oklch(0.145 0 0);
 		--secondary: oklch(0.269 0 0);
 		--secondary-foreground: oklch(0.985 0 0);
@@ -229,6 +237,11 @@
 	}
 	html {
 		@apply font-sans;
+	}
+	/* JetBrains Mono joins operators such as // into one symbol */
+	code,
+	pre {
+		font-variant-ligatures: none;
 	}
 }
 

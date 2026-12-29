@@ -46,7 +46,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 
 		{programs.map(([program, programRanks]) => (
 			<section class="flex flex-col gap-4">
-				<h2 class="border-b pb-2 font-serif text-xl font-bold">{program}</h2>
+				<h2 class="border-b pb-2 font-heading text-xl font-bold">{program}</h2>
 				<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
 					{programRanks.map((rank) => (
 						<a
@@ -61,7 +61,7 @@ const programs = [...Map.groupBy(ranks, (rank) => rank.program)];
 								loading="lazy"
 								class="size-20 object-contain"
 							/>
-							<span class="font-serif text-sm font-bold group-hover:text-primary">
+							<span class="font-heading text-sm font-bold group-hover:text-primary">
 								{rank.name}
 							</span>
 						</a>
