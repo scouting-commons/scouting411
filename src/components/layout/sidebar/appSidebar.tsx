@@ -23,7 +23,7 @@ import {
 	AwardIcon,
 	MedalIcon,
 	CompassIcon,
-	RibbonIcon,
+	TrophyIcon,
 	TagIcon,
 } from "lucide-react";
 
@@ -135,7 +135,7 @@ export function AppSidebar({ url }: { url: URL }) {
 							href="/advancement/awards"
 							label="Awards"
 							currentUrl={url}
-							icon={RibbonIcon}
+							icon={TrophyIcon}
 						/>
 						{import.meta.env.DEV && (
 							<NavLink

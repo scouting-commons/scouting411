@@ -1,14 +1,13 @@
 ---
 import { safe } from "@orpc/client";
 
-import { placeholderImage } from "@/lib/advancement/awards/types";
 import { slugify } from "@/lib/advancement/upstream";
 import { rpc } from "@/rpc/client";
 
 import Requirements from "@/components/advancement/Requirements.astro";
 import Layout from "@/components/layout/Layout.astro";
 import { Icon } from "@/components/react/icon";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, TrophyIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -40,13 +39,21 @@ const versionEffective = award.versionEffective
 		</a>
 
 		<div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-			<img
-				src={award.images?.medium ?? placeholderImage}
-				alt={award.name}
-				width="200"
-				height="200"
-				class="size-32 shrink-0 object-contain"
-			/>
+			{award.images ? (
+				<img
+					src={award.images.medium}
+					alt={award.name}
+					width="200"
+					height="200"
+					class="size-32 shrink-0 object-contain"
+				/>
+			) : (
+				<Icon
+					icon={TrophyIcon}
+					strokeWidth={1}
+					className="size-32 p-3 text-muted-foreground"
+				/>
+			)}
 
 			<div class="flex min-w-0 flex-col items-start gap-2">
 				<h1 class="font-heading text-3xl font-bold wrap-anywhere hyphens-auto">

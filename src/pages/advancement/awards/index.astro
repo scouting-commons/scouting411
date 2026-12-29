@@ -1,9 +1,11 @@
 ---
-import { awardPath, placeholderImage } from "@/lib/advancement/awards/types";
+import { awardPath } from "@/lib/advancement/awards/types";
 import { slugify } from "@/lib/advancement/upstream";
 import { rpc } from "@/rpc/client";
 
 import Layout from "@/components/layout/Layout.astro";
+import { Icon } from "@/components/react/icon";
+import { TrophyIcon } from "lucide-react";
 
 export const prerender = false;
 
@@ -66,14 +68,22 @@ const programs = [...Map.groupBy(awards, (award) => award.program)].map(
 							href={awardPath(award.slug)}
 							class="group flex flex-col items-center gap-2 rounded-lg border p-4 text-center transition-colors hover:border-primary"
 						>
-							<img
-								src={award.images?.small ?? placeholderImage}
-								alt=""
-								width="100"
-								height="100"
-								loading="lazy"
-								class="size-20 object-contain"
-							/>
+							{award.images ? (
+								<img
+									src={award.images.small}
+									alt=""
+									width="100"
+									height="100"
+									loading="lazy"
+									class="size-20 object-contain"
+								/>
+							) : (
+								<Icon
+									icon={TrophyIcon}
+									strokeWidth={1}
+									className="size-20 p-2 text-muted-foreground"
+								/>
+							)}
 							<span class="font-heading text-sm font-bold group-hover:text-primary">
 								{award.name}
 							</span>
