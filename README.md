@@ -1,11 +1,11 @@
 <div align="center">
 
-# 📰 Scouting411
+<h1><img src="https://raw.githubusercontent.com/scouting-commons/.github/main/brand/banners/scouting411.png" alt="Scouting411"></h1>
 
 **The unofficial aggregator for official Scouting America news and resources.**
 
-[![CI](https://github.com/scouting-commons/scouting411/actions/workflows/check.yaml/badge.svg)](https://github.com/scouting-commons/scouting411/actions/workflows/check.yaml)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![CI](https://github.com/scouting-commons/scouting411/actions/workflows/check.yml/badge.svg)](https://github.com/scouting-commons/scouting411/actions/workflows/check.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-1d5c3f)](LICENSE)
 
 [**🌐 scouting411.org**](https://scouting411.org) · [🔌 API docs](https://scouting411.org/api) · [🤖 MCP server](https://scouting411.org/integrations#mcp-server) · [Request a resource](https://github.com/scouting-commons/scouting411/issues/new/choose)
 
